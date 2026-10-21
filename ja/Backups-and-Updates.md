@@ -22,8 +22,7 @@
 
 ## スケジュールされたジョブ
 
-- **`auto-validate`** — 現在実際にHTTPルートに接続されている唯一のcronジョブです：`GET /cron/auto-validate`、`CRON_SECRET` 環境変数と比較される単純な `?token=SECRET` クエリパラメータで認証されます（Bearer／APIトークン認証ではありません）。`DailyReportAutoValidateService` を実行します — [日報](Daily-Reports-and-HR-Documents#日報バンドル) 参照。
-- **`backup`** — より現代的な `CronRunner`／`CronJobInterface`／`CronToken` の仕組みがコード上に存在します（`BackupJob` は完全に実装されており、専用の `cron_tokens` テーブルに対するBearer方式の認証、ジョブごとにスコープされ有効期限のあるトークンをサポート）— **しかし現在どのルートにも接続されていません**。実際に動作する `/cron/backup`（または `/api/v1/cron/...`）は存在せず、ユニットテストのみが `CronRunner` を直接実行します。現時点でバックアップをスケジュール実行したい場合は、認証済みの管理者UI経由でトリガーするか、Webルート `admin.backup.create` を自動化してください。
+自動バックアップやその他の定期処理は定期タスク（`backup`、`log-purge`、`license-check`、`notification-purge`、`system-notifications`、`calendar-sync`、および `auto-validate` などのバンドルのタスク）で実行されます。`php scripts/cron.php <タスク>` または `/cron/run/<タスク>?token=…` で起動します（[定期タスク](Scheduled-Tasks)参照）。自動バックアップの失敗または長期未実行（2日超）は、オーナーへのシステムアラートになります（[通知](Notifications)）。
 
 ---
 関連ページ：[リリースの作成手順](Releasing-a-Version)、[データベース戦略](Database-Strategy)

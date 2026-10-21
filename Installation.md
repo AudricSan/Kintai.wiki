@@ -6,7 +6,7 @@ Kintai can be installed two ways: the **web installer** (self-hosted, point-and-
 
 ## Prerequisites
 
-Documented in `README.md`, **not enforced by the installer code itself** (no `extension_loaded()`/`is_writable()` checks are run):
+The web installer **checks these requirements before it starts** and lists what is missing in plain words (PHP version, extensions, writable folders):
 - PHP 8.3+
 - Composer 2.x
 - PHP extensions: `pdo_sqlite` and/or `pdo_mysql`, `mbstring`, `gd`, `intl`
@@ -51,6 +51,10 @@ php scripts/provision.php \
 Every option also has an environment-variable fallback (same name, uppercase, e.g. `ADMIN_EMAIL`, `DB_DRIVER`). `--admin-email`/`--admin-password` are required (script exits 1 if missing); `--force` allows re-provisioning over an existing `installed.lock`.
 
 Steps: create `storage/{app,logs,backups}` → (MySQL) create the database → write `config/database.local.php` → boot + migrate → optional seed → create admin (bcrypt cost 12) → write `storage/app/version.json` (`version`, `installed_at`, `updated_at`) → write `storage/installed.lock`.
+
+## After the installer
+
+You are signed in as the Owner and taken to the [Setup Wizard](Setup-Wizard) (organisation, first store, e-mail, notifications, backups, bundles, license). Then schedule the [tasks](Scheduled-Tasks).
 
 ## Running migrations manually
 

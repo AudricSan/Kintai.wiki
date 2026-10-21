@@ -22,8 +22,7 @@ Les pages admin Sauvegardes et Mises à jour ont été séparées en deux onglet
 
 ## Jobs planifiés
 
-- **`auto-validate`** — le seul job cron réellement branché à une route HTTP live aujourd'hui : `GET /cron/auto-validate`, authentifié par un simple paramètre `?token=SECRET` comparé à la variable d'environnement `CRON_SECRET` (pas une auth Bearer/token API). Exécute `DailyReportAutoValidateService` — voir [Rapports journaliers](Daily-Reports-and-HR-Documents#rapports-journaliers-bundle).
-- **`backup`** — un mécanisme plus moderne `CronRunner`/`CronJobInterface`/`CronToken` existe en code (`BackupJob` entièrement implémenté, supporte une auth façon Bearer contre une table `cron_tokens` dédiée, tokens scopés par job et expirants) — **mais il n'est branché à aucune route aujourd'hui**. Il n'y a pas de `/cron/backup` (ou `/api/v1/cron/...`) live ; seuls des tests unitaires exercent `CronRunner` directement. Pour des sauvegardes planifiées aujourd'hui, déclenchez-les via l'UI admin authentifiée ou automatisez la route web `admin.backup.create`.
+Les sauvegardes automatiques et les autres travaux récurrents passent par les tâches planifiées (`backup`, `log-purge`, `license-check`, `notification-purge`, `system-notifications`, `calendar-sync`, plus celles des bundles comme `auto-validate`). Lancées par `php scripts/cron.php <tâche>` ou `/cron/run/<tâche>?token=…` : voir [Tâches planifiées](Scheduled-Tasks). Une sauvegarde automatique échouée ou trop ancienne (plus de 2 jours) déclenche une alerte système pour les Owners ([Notifications](Notifications)).
 
 ---
 Voir aussi : [Publier une version](Releasing-a-Version), [Stratégie base de données](Database-Strategy)

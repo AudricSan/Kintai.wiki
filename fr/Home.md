@@ -2,42 +2,32 @@
 
 🌐 [English](../Home) · **Français** · [日本語](../ja/Home)
 
-Kintai est une application de gestion des shifts (planning, pointage, congés, échanges de shifts, rapports journaliers, estimation de paie) pour les entreprises multi-magasins. Elle tourne sur un framework MVC PHP 8.3 sur mesure — ni Laravel, ni Symfony — avec `illuminate/database` (Eloquent) comme unique ORM, et un frontend PHP rendu côté serveur en CSS/JS vanilla modulaire.
+Kintai est une application de gestion de shifts (planning, pointage, congés, échanges de shifts, rapports journaliers, estimations de paie) pour les entreprises multi-magasins. Elle repose sur un framework MVC PHP 8.3 maison — ni Laravel, ni Symfony — avec `illuminate/database` (Eloquent) pour seul ORM, un frontend PHP rendu côté serveur avec CSS/JS natifs modulaires, une application web installable (PWA) et un catalogue de fonctions optionnelles, les **bundles**.
 
-Ce wiki est la référence opérationnelle et fonctionnelle complète du projet : comment le déployer, comment les concepts du domaine s'articulent, comment utiliser chaque fonctionnalité en tant que propriétaire/manager/employé, et l'API REST complète.
+Ce wiki est organisé selon qui vous êtes. Disponible en English, Français et 日本語 (liens de langue en haut de chaque page).
 
-## Démarrage
-- [Installation](Installation) — installeur web, provisioner CLI, migrations
-- [Déploiement](Deployment) — fichiers de configuration, variables d'environnement
+## Pour commencer
+[Visite guidée](Quick-Tour) · [Glossaire](Glossary) · [FAQ](FAQ)
 
-## Concepts & Architecture
-- [Vision produit](Product-Vision)
-- [Modèle économique](Business-Model)
-- [Architecture](Architecture)
-- [Stratégie base de données](Database-Strategy)
-- [Multi-tenancy](Multi-Tenancy)
-- [Vue d'ensemble sécurité](Security-Overview)
-- [Publier une version](Releasing-a-Version)
+## J'utilise Kintai au quotidien (employé)
+[Profil et préférences](Profile-and-Preferences) · [Tableau de bord](Dashboard) · [Notifications](Notifications) · [Agendas : iCal et Google](Calendars-and-iCal) · [Installer l'application](Install-the-App) · [Disponibilités et congés](Availability-and-Time-Off) · [Shifts ouverts et échanges](Open-Shifts-and-Swaps) · [Pointage et paie](Time-Clock-and-Payroll) · [Messagerie](Messaging) · [Feedback](Feedback)
 
-## Guide utilisateur
-- [Gérer les magasins](Managing-Stores)
-- [Gérer les employés](Managing-Employees)
-- [Planning des shifts](Shift-Scheduling)
-- [Shifts ouverts et échanges](Open-Shifts-and-Swaps)
-- [Disponibilités et congés](Availability-and-Time-Off)
-- [Pointage et paie](Time-Clock-and-Payroll)
-- [Rapports journaliers et documents RH](Daily-Reports-and-HR-Documents)
-- [Messagerie](Messaging)
-- [Notifications et feedback](Notifications-and-Feedback)
-- [Flux iCal et photos de magasin](iCal-and-Store-Photos)
-- [Journal d'activité et paramètres](Activity-Log-and-Settings)
-- [Sauvegardes et mises à jour](Backups-and-Updates)
+## Je gère un magasin (manager)
+[Planification des shifts](Shift-Scheduling) · [Validation du planning de demain](Planning-Check) · [Rapports journaliers et documents RH](Daily-Reports-and-HR-Documents) · [Photos de magasin](Store-Photos)
 
-## Référence
-- [Référence API](API-Reference)
-- [Contribuer](Contributing)
+## J'administre l'instance (Owner)
+[Gérer les magasins](Managing-Stores) · [Gérer les employés](Managing-Employees) · [Rôles et permissions](Roles-and-Permissions) · [Bundles](Bundles) · [Catalogue des bundles](Bundles-Catalog) · [Assistant d'installation](Setup-Wizard) · [Journal d'activité et réglages](Activity-Log-and-Settings) · [Sauvegardes et mises à jour](Backups-and-Updates)
+
+## J'héberge Kintai
+[Installation](Installation) · [Déploiement](Deployment) · [Tâches planifiées](Scheduled-Tasks) · [E-mail et push](Email-and-Push-Setup) · [Dépannage](Troubleshooting)
+
+## Je développe (bundles, contributions)
+[Architecture](Architecture) · [Stratégie de base de données](Database-Strategy) · [Vue d'ensemble de la sécurité](Security-Overview) · [Créer un bundle](Creating-a-Bundle) · [Contrat de bundle](Bundle-Contract) · [Référence API](API-Reference) · [Publier une version](Releasing-a-Version) · [Contribuer](Contributing)
+
+## Le projet
+[Vision produit](Product-Vision) · [Modèle économique](Business-Model) · [Multi-tenant](Multi-Tenancy) · [Feuille de route](Roadmap)
 
 ## Liens du projet
-- [Code source](https://github.com/AudricSan/Kintai)
-- [Changelog](https://github.com/AudricSan/Kintai/blob/main/CHANGELOG.md)
-- [Signaler un problème](https://github.com/AudricSan/Kintai/issues)
+- Code source et releases : <https://github.com/AudricSan/Kintai>
+- Journal des modifications : <https://github.com/AudricSan/Kintai/blob/main/CHANGELOG.md>
+- Licence : GNU AGPL v3.0

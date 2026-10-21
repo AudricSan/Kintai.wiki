@@ -2,42 +2,32 @@
 
 🌐 **English** · [Français](fr/Home) · [日本語](ja/Home)
 
-Kintai is a shift-management application (planning, clock-in/out, leave, shift swaps, daily reports, payroll estimates) for multi-store businesses. It runs on a custom PHP 8.3 MVC framework — no Laravel, no Symfony — with `illuminate/database` (Eloquent) as its only ORM, and a server-rendered PHP frontend with modular vanilla CSS/JS.
+Kintai is a shift-management application (planning, clock-in/out, leave, shift swaps, daily reports, payroll estimates) for multi-store businesses. It runs on a custom PHP 8.3 MVC framework — no Laravel, no Symfony — with `illuminate/database` (Eloquent) as its only ORM, a server-rendered PHP frontend with modular vanilla CSS/JS, an installable web app (PWA) and a feature catalogue of optional **bundles**.
 
-This wiki is the full operational and functional reference for the project: how to deploy it, how the domain concepts fit together, how to use every feature as an owner/manager/employee, and the complete REST API. Available in English, Français, and 日本語 (see the language links at the top of each page).
+This wiki is organised by who you are. Available in English, Français and 日本語 (language links at the top of each page).
 
-## Getting Started
-- [Installation](Installation) — web installer, CLI provisioner, migrations
-- [Deployment](Deployment) — configuration files, environment variables
+## Start here
+[Quick Tour](Quick-Tour) · [Glossary](Glossary) · [FAQ](FAQ)
 
-## Concepts & Architecture
-- [Product Vision](Product-Vision)
-- [Business Model](Business-Model)
-- [Architecture](Architecture)
-- [Database Strategy](Database-Strategy)
-- [Multi-Tenancy](Multi-Tenancy)
-- [Security Overview](Security-Overview)
-- [Releasing a Version](Releasing-a-Version)
+## I use Kintai every day (employee)
+[Profile & Preferences](Profile-and-Preferences) · [Dashboard](Dashboard) · [Notifications](Notifications) · [Calendars: iCal & Google](Calendars-and-iCal) · [Install the App](Install-the-App) · [Availability & Time Off](Availability-and-Time-Off) · [Open Shifts & Swaps](Open-Shifts-and-Swaps) · [Time Clock & Payroll](Time-Clock-and-Payroll) · [Messaging](Messaging) · [Feedback](Feedback)
 
-## User Guide
-- [Managing Stores](Managing-Stores)
-- [Managing Employees](Managing-Employees)
-- [Shift Scheduling](Shift-Scheduling)
-- [Open Shifts and Shift Swaps](Open-Shifts-and-Swaps)
-- [Availability and Time Off](Availability-and-Time-Off)
-- [Time Clock and Payroll](Time-Clock-and-Payroll)
-- [Daily Reports and HR Documents](Daily-Reports-and-HR-Documents)
-- [Messaging](Messaging)
-- [Notifications and Feedback](Notifications-and-Feedback)
-- [iCal Feed and Store Photos](iCal-and-Store-Photos)
-- [Activity Log and Settings](Activity-Log-and-Settings)
-- [Backups and Updates](Backups-and-Updates)
+## I manage a store (manager)
+[Shift Scheduling](Shift-Scheduling) · [Tomorrow's Schedule Check](Planning-Check) · [Daily Reports & HR Docs](Daily-Reports-and-HR-Documents) · [Store Photos](Store-Photos)
 
-## Reference
-- [API Reference](API-Reference)
-- [Contributing](Contributing)
+## I administer the instance (Owner)
+[Managing Stores](Managing-Stores) · [Managing Employees](Managing-Employees) · [Roles & Permissions](Roles-and-Permissions) · [Bundles](Bundles) · [Bundles Catalog](Bundles-Catalog) · [Setup Wizard](Setup-Wizard) · [Activity Log & Settings](Activity-Log-and-Settings) · [Backups & Updates](Backups-and-Updates)
+
+## I host Kintai
+[Installation](Installation) · [Deployment](Deployment) · [Scheduled Tasks](Scheduled-Tasks) · [E-mail & Push Setup](Email-and-Push-Setup) · [Troubleshooting](Troubleshooting)
+
+## I develop (bundles, contributions)
+[Architecture](Architecture) · [Database Strategy](Database-Strategy) · [Security Overview](Security-Overview) · [Creating a Bundle](Creating-a-Bundle) · [Bundle Contract](Bundle-Contract) · [API Reference](API-Reference) · [Releasing a Version](Releasing-a-Version) · [Contributing](Contributing)
+
+## The project
+[Product Vision](Product-Vision) · [Business Model](Business-Model) · [Multi-Tenancy](Multi-Tenancy) · [Roadmap](Roadmap)
 
 ## Project links
-- [Source code](https://github.com/AudricSan/Kintai)
-- [Changelog](https://github.com/AudricSan/Kintai/blob/main/CHANGELOG.md)
-- [Report an issue](https://github.com/AudricSan/Kintai/issues)
+- Source code and releases: <https://github.com/AudricSan/Kintai>
+- Changelog: <https://github.com/AudricSan/Kintai/blob/main/CHANGELOG.md>
+- License: GNU AGPL v3.0

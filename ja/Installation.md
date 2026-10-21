@@ -6,7 +6,7 @@ Kintaiは2つの方法でインストールできます：**Webインストー�
 
 ## 前提条件
 
-`README.md` に記載されていますが、**インストーラーのコード自体はこれを検証しません**（`extension_loaded()`／`is_writable()` は実行されません）：
+Webインストーラーは**開始前にこれらの要件を確認**し、不足しているもの（PHPのバージョン、拡張、書き込み可能なフォルダ）を分かりやすく表示します：
 - PHP 8.3以上
 - Composer 2.x
 - PHP拡張：`pdo_sqlite` および／または `pdo_mysql`、`mbstring`、`gd`、`intl`
@@ -51,6 +51,10 @@ php scripts/provision.php \
 すべてのオプションには環境変数によるフォールバックもあります（同名、大文字、例：`ADMIN_EMAIL`、`DB_DRIVER`）。`--admin-email`／`--admin-password` は必須です（未指定の場合スクリプトは終了コード1で終了）。`--force` は既存の `installed.lock` を上書きして再プロビジョニングすることを許可します。
 
 手順：`storage/{app,logs,backups}` を作成 → （MySQLの場合）データベースを作成 → `config/database.local.php` を書き込み → 起動＋マイグレーション → 任意でシード → 管理者を作成（bcryptコスト12）→ `storage/app/version.json`（`version`、`installed_at`、`updated_at`）を書き込み → `storage/installed.lock` を書き込み。
+
+## インストーラーの後
+
+オーナーとしてサインインした状態で[セットアップアシスタント](Setup-Wizard)（組織、最初の店舗、メール、通知、バックアップ、バンドル、ライセンス）に移動します。その後、[定期タスク](Scheduled-Tasks)を設定してください。
 
 ## マイグレーションを手動で実行する
 

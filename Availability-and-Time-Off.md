@@ -8,7 +8,7 @@
 
 State when you can work: for each store you belong to and each day of the week, mark yourself **available** and enter your hours, or leave the day unavailable. Saving a store's availability replaces what you entered before for that store.
 
-Availability is information, not a restriction: Kintai does not block a shift outside it. It is stored with your profile and exposed to other tools through the [API](API-Reference#availabilities); the schedule screens do not display it yet, so managers who want it should ask people to tell them as well.
+Availability is information, not a restriction: Kintai never blocks a shift because of it. When a manager schedules you on a day you marked unavailable, they see a red warning — "Aiko marked Sunday as unavailable (2026-08-02). Schedule this shift anyway?" — with two buttons: **Cancel** (the main action) and **Force the schedule**, which saves the shift anyway ([Shift Scheduling](Shift-Scheduling#alerts)). Nothing is said if you never filled in your availability. It is also exposed to other tools through the [API](API-Reference#availabilities).
 
 ## Time off
 

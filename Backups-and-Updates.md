@@ -28,6 +28,8 @@ Tick **Automatic backup (cron)** and choose **Max backups to keep** (`0` = unlim
 
 The retention limit only concerns files named `backup_…`. The "code before update" archives created during updates (below) are never removed automatically — delete them from time to time, they can be large.
 
+**Low storage banner.** When the server's free disk space falls under 1 GB or under 10 % of the disk, a banner at the top of every page tells the **Owner only** that storage is running low: free space, total, the space taken by backups, and a **Manage backups** link. It disappears by itself once space is freed, and only informs — nothing is deleted. Download the backups you want to keep, then delete the old ones, in particular the "code before update" archives.
+
 ### Restore
 
 Click **Restore** on a file and confirm. Restoring **overwrites the current database and uploads**; Kintai first makes a new backup marked `[auto]` so you can go back.

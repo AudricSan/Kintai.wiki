@@ -26,7 +26,7 @@ Every change is saved immediately, per user. The same preferences are available 
 
 Counters refresh every 60 s and lists every 120 s without reloading the page (bundle widgets declare their own interval). Refreshing pauses when the tab is hidden, while editing, for a collapsed widget, or when focus is inside it; **Refresh** forces a pass and the last update time is shown.
 
-**Enable wall mode** shows the dashboard full screen without bars (for a screen in the back office): the screen is kept awake when the browser allows it, **Esc** or "Exit wall mode" leaves it. It runs behind your own session; if the session expires, a clear message replaces the frozen screen.
+**Enable wall mode** shows the dashboard full screen without bars (for a screen in the back office): the screen is kept awake when the browser allows it, **Esc** or "Exit wall mode" leaves it. It runs behind your own session; if the session expires, a clear message replaces the frozen screen. The wall-mode button is hidden on phones (screens of 768 px or less), and **Exit wall mode** only exists while the mode is on.
 
 ---
 See also: [Profile and Preferences](Profile-and-Preferences), [Bundles](Bundles), [Creating a Bundle](Creating-a-Bundle) (dashboard widgets)

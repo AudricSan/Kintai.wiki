@@ -57,6 +57,7 @@ Les alertes reposent sur les [paramètres des shifts](Gerer-les-magasins#paramè
 - **Shifts courts / longs** — en dessous de la durée minimale ou au-dessus de la durée maximale.
 - **Conflits** — la même personne a deux shifts qui se chevauchent.
 - **Pause automatique** — les shifts plus longs que le seuil reçoivent une pause.
+- **Employé non disponible** — l'employé a marqué ce jour de la semaine comme non disponible dans **Profil › Disponibilités** ([Disponibilités et congés](Disponibilites-et-conges)). Quand vous créez un shift, changez sa personne ou sa date, ou le glissez sur un tel jour, un encadré rouge vous demande d'**Annuler** (action principale) ou de **Forcer l'horaire**. C'est un avertissement, jamais un blocage, et il n'apparaît pas quand seules les heures changent.
 
 ## Résoudre les conflits
 

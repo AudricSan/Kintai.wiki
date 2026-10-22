@@ -26,7 +26,7 @@ Chaque modification est enregistrée immédiatement, par utilisateur. Les mêmes
 
 Les compteurs se rafraîchissent toutes les 60 s et les listes toutes les 120 s sans recharger la page (les widgets de bundle déclarent leur propre intervalle). L'actualisation est suspendue quand l'onglet est masqué, pendant l'édition, pour un widget replié ou quand le focus est dedans ; **Actualiser** force un passage et l'heure de dernière mise à jour est affichée.
 
-**Activer le mode mur** affiche le tableau de bord en plein écran sans barres (pour un écran d'arrière-boutique) : l'écran reste allumé si le navigateur le permet, **Échap** ou « Quitter le mode mur » en sort. Il fonctionne derrière votre propre session ; si elle expire, un message clair remplace l'écran figé.
+**Activer le mode mur** affiche le tableau de bord en plein écran sans barres (pour un écran d'arrière-boutique) : l'écran reste allumé si le navigateur le permet, **Échap** ou « Quitter le mode mur » en sort. Il fonctionne derrière votre propre session ; si elle expire, un message clair remplace l'écran figé. Le bouton du mode mur est caché sur téléphone (écrans de 768 px ou moins), et **Quitter le mode mur** n'existe que tant que le mode est actif.
 
 ---
 Voir aussi : [Profil et préférences](Profil-et-preferences), [Bundles](Modules-bundles), [Créer un bundle](Creer-un-bundle) (widgets de tableau de bord)

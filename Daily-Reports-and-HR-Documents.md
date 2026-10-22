@@ -31,12 +31,15 @@ Open **Settings** on a store's daily reports:
 | **Mail recipients** | One e-mail per line. Without any, sending by mail is disabled |
 | **Auto-send** | Sends the e-mail automatically when a report is validated |
 | **Schedule columns** | Which columns appear in the "next-day shifts" preview of the form |
+| **Automatic validation** | Time of day (empty = off): at that hour, the previous day's report is validated if nobody did. Needs the hourly `auto-validate` task |
+| **Reminder** | From this time, if today's report is not created yet, a reminder appears on the list (15:00 by default) |
+| **"No report" time** | From this time the reminder stops and a day without a report shows as "No report" (18:00 by default) |
 
 Who can create, submit, validate or delete reports is decided per role, not here.
 
 ### Automatic validation and reminders
 
-The `auto-validate` [scheduled task](Scheduled-Tasks) validates reports left unvalidated after their store's deadline hour, then sends the PDF if auto-send is on. If a report has not been submitted late in the day, the author sees the banner "Today's daily report has not been submitted yet".
+The `auto-validate` [scheduled task](Scheduled-Tasks) validates reports left unvalidated, at the **Automatic validation** time set in the store's settings (nothing happens while that time is empty), then sends the PDF if auto-send is on. Between the **Reminder** and **"No report"** times, if today's report has not been created, the list shows "Today's daily report has not been submitted yet" with a button to create it.
 
 ## Hiring Reports
 

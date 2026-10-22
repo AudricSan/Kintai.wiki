@@ -57,6 +57,7 @@ Alerts rely on the store's [shift settings](Managing-Stores#shift-settings):
 - **Short / long shifts** — below the minimum or above the maximum duration.
 - **Conflicts** — the same person has two overlapping shifts.
 - **Automatic break** — shifts longer than the threshold get a break added.
+- **Employee unavailable** — the employee marked that weekday as unavailable in **Profile › Availability** ([Availability and Time Off](Availability-and-Time-Off)). When you create a shift, change its person or its date, or drag it onto such a day, a red box asks you to **Cancel** (main action) or **Force the schedule**. It is a warning, never a block, and is not raised when only the hours change.
 
 ## Solving conflicts
 

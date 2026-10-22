@@ -8,7 +8,7 @@
 
 Indiquez quand vous pouvez travailler : pour chaque magasin auquel vous appartenez et chaque jour de la semaine, marquez-vous **disponible** et saisissez vos horaires, ou laissez le jour indisponible. Enregistrer les disponibilités d'un magasin remplace ce que vous aviez saisi auparavant pour ce magasin.
 
-Les disponibilités sont une information, pas une contrainte : Kintai ne bloque pas un shift en dehors. Elles sont conservées avec votre profil et exposées à d'autres outils par l'[API](Reference-API#disponibilités) ; les écrans du planning ne les affichent pas encore, donc les managers qui en ont besoin doivent demander aux personnes de les leur indiquer aussi.
+Les disponibilités sont une information, pas une contrainte : Kintai ne bloque jamais un shift à cause d'elles. Quand un manager vous planifie un jour où vous vous êtes déclaré non disponible, il voit un avertissement rouge — « Aiko s'est déclaré non disponible le dimanche (2026-08-02). Planifier quand même ce shift ? » — avec deux boutons : **Annuler** (l'action principale) et **Forcer l'horaire**, qui enregistre quand même le shift ([Planning des shifts](Planning-des-shifts#alertes)). Rien n'est signalé si vous n'avez jamais renseigné vos disponibilités. Elles sont aussi exposées à d'autres outils par l'[API](Reference-API#disponibilités).
 
 ## Congés
 

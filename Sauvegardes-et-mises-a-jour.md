@@ -28,6 +28,8 @@ Cochez **Sauvegarde automatique (cron)** et choisissez **Nombre max de sauvegard
 
 La limite de rétention ne concerne que les fichiers nommés `backup_…`. Les archives « code avant mise à jour » créées pendant les mises à jour (ci-dessous) ne sont jamais supprimées automatiquement — supprimez-les de temps en temps, elles peuvent être volumineuses.
 
+**Bandeau « stockage limité ».** Quand l'espace libre du serveur passe sous 1 Go ou sous 10 % du disque, un bandeau en haut de chaque page prévient **l'Owner uniquement** que le stockage commence à être limité : espace libre, total, espace occupé par les sauvegardes, et un lien **Gérer les sauvegardes**. Il disparaît tout seul dès que de l'espace est libéré et ne fait qu'informer — rien n'est supprimé. Téléchargez les sauvegardes à garder, puis supprimez les anciennes, en particulier les archives « code avant mise à jour ».
+
 ### Restaurer
 
 Cliquez sur **Restaurer** sur un fichier et confirmez. La restauration **écrase la base et les fichiers envoyés actuels** ; Kintai fait d'abord une nouvelle sauvegarde marquée `[auto]` pour que vous puissiez revenir en arrière.

@@ -31,12 +31,15 @@ Ouvrez **Paramètres** dans les rapports journaliers d'un magasin :
 | **Destinataires mail** | Un e-mail par ligne. Sans destinataire, l'envoi par mail est désactivé |
 | **Envoi automatique** | Envoie l'e-mail automatiquement à la validation d'un rapport |
 | **Colonnes du planning** | Quelles colonnes apparaissent dans l'aperçu des « shifts du lendemain » du formulaire |
+| **Validation automatique** | Heure de la journée (vide = désactivée) : à cette heure, le rapport de la veille est validé si personne ne l'a fait. Demande la tâche `auto-validate`, toutes les heures |
+| **Rappel** | À partir de cette heure, si le rapport du jour n'est pas encore créé, un rappel s'affiche sur la liste (15:00 par défaut) |
+| **Heure « sans rapport »** | À partir de cette heure, le rappel disparaît et un jour sans rapport apparaît comme « Aucun rapport » (18:00 par défaut) |
 
 Qui peut créer, soumettre, valider ou supprimer des rapports se décide par rôle, pas ici.
 
 ### Validation automatique et rappels
 
-La [tâche planifiée](Taches-planifiees) `auto-validate` valide les rapports restés non validés après l'heure limite de leur magasin, puis envoie le PDF si l'envoi automatique est actif. Si un rapport n'a pas été soumis tard dans la journée, l'auteur voit le bandeau « Le rapport journalier d'aujourd'hui n'a pas encore été enregistré ».
+La [tâche planifiée](Taches-planifiees) `auto-validate` valide les rapports restés non validés, à l'heure de **Validation automatique** réglée dans les paramètres du magasin (rien ne se passe tant que cette heure est vide), puis envoie le PDF si l'envoi automatique est actif. Entre l'heure de **Rappel** et l'heure **« sans rapport »**, si le rapport du jour n'est pas créé, la liste affiche « Le rapport journalier d'aujourd'hui n'a pas encore été enregistré » avec un bouton pour le créer.
 
 ## Rapport d'embauche
 

@@ -18,7 +18,6 @@ The official bundles, each in its own repository `kintai-bundle-{slug}` (README 
 | **Notebook** (`notebook`) | team notes on the dashboards, pinning, automatic expiry | [Dashboard](Dashboard) |
 | **Team Directory** (`team-directory`) | enriched profile (photo, bio, skills, languages, hobbies) and a directory per store | [Profile and Preferences](Profile-and-Preferences) |
 | **Store Photos** (`store-photos`) | weekly store photo check-ins | [Store Photos](Store-Photos) |
-| **Feedback** (`feedback`) | employee feedback with rating, optional anonymity | [Feedback](Feedback) |
 | **Tomorrow's Schedule Check** (`planning-check`) | daily window asking managers to confirm tomorrow's shifts, PDF to the boss | [Planning Check](Planning-Check) |
 
 Each bundle declares the contract version it needs ([Bundle Contract](Bundle-Contract)); a third-party bundle appears in the market flagged as such.

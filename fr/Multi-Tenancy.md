@@ -2,7 +2,6 @@
 
 🌐 [English](../Multi-Tenancy) · **Français** · [日本語](../ja/マルチテナンシー)
 
-> Source de vérité : [`docs/multi-tenancy.md`](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/multi-tenancy.fr.md) dans le dépôt (aussi traduit en [EN](https://github.com/AudricSan/Kintai/blob/main/docs/multi-tenancy.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/multi-tenancy.ja.md)).
 
 ## Principes
 Le multi-tenancy de Kintai repose sur le principe d'**isolation physique**. La sécurité et la portabilité des données sont privilégiées à la densité d'une infrastructure partagée.

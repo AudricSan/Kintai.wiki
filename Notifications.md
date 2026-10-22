@@ -33,4 +33,4 @@ Setup details: [E-mail and Push Setup](Email-and-Push-Setup) and [Scheduled Task
 Preferences are also available at `GET|PUT /api/v1/users/{user_id}/notification-preferences` ([API Reference](API-Reference)). Bundle authors declare their types with `Bundle::notificationTypes()` and mark them read from their detail pages: see [Creating a Bundle](Creating-a-Bundle).
 
 ---
-See also: [Feedback](Feedback), [Messaging](Messaging), [Install the App](Install-the-App)
+See also: [Messaging](Messaging), [Install the App](Install-the-App)

@@ -28,4 +28,4 @@ Messaging is a simple internal inbox between people of the same stores — for t
 Messaging can be disabled for a single store in its **Features** card ([Managing Stores](Managing-Stores#features)), or for the whole instance in **Settings › Bundles**. Permissions: *Messaging › view / send / delete* ([Roles and Permissions](Roles-and-Permissions)).
 
 ---
-See also: [Notifications](Notifications), [Feedback](Feedback)
+See also: [Notifications](Notifications)

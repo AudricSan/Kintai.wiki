@@ -39,7 +39,7 @@ Token management:
 
 ## Authorization (RBAC)
 
-Beyond token authentication, `ApiPermissionMiddleware` enforces the dynamic RBAC system on `/api/v1/*` routes, including the bundle routes (time-off, swaps, timeclock, shift claims, feedbacks, daily reports). The rule is declared on each route itself, in the `permission:` argument of the route definition (a key such as `employees.view` or `timeoff.approve`; `'public'` means "any valid token"), in `config/routes.php` for the Core and in the bundle's own `routes.php` for bundles:
+Beyond token authentication, `ApiPermissionMiddleware` enforces the dynamic RBAC system on `/api/v1/*` routes, including the bundle routes (time-off, swaps, timeclock, shift claims, daily reports). The rule is declared on each route itself, in the `permission:` argument of the route definition (a key such as `employees.view` or `timeoff.approve`; `'public'` means "any valid token"), in `config/routes.php` for the Core and in the bundle's own `routes.php` for bundles:
 
 - The token holder must own a role granting the required key. If the request targets a store (`store_id` route, query, or body parameter), the key must be granted **for that store** (or through a global-scope assignment).
 - **Self rule:** some routes are marked `self` — if the targeted `user_id` (route, query, or JSON-body parameter) is the token holder, no permission is required. For example anyone can clock **themselves** in (`POST /timeclocks/clock-in`) or list their own time-off requests (`GET /timeoff-requests?user_id=<me>`), but acting on another user requires the mapped key.
@@ -48,7 +48,7 @@ Beyond token authentication, `ApiPermissionMiddleware` enforces the dynamic RBAC
 - The Owner system role implicitly grants every key.
 - Failure returns `403 {"error": "<message naming the required key>", "code": "FORBIDDEN"}`.
 
-Roles and their grants are managed by the Owner under **Settings › Roles** (see [Roles and Permissions](Roles-and-Permissions)). Permission categories carried by an optional bundle (`timeoff`, `swaps`, `timeclock`, `open_shifts`, `feedbacks`, `notebook`…) are hidden from that screen while their bundle is disabled; grants already saved are preserved and reappear when the bundle is re-enabled.
+Roles and their grants are managed by the Owner under **Settings › Roles** (see [Roles and Permissions](Roles-and-Permissions)). Permission categories carried by an optional bundle (`timeoff`, `swaps`, `timeclock`, `open_shifts`, `notebook`…) are hidden from that screen while their bundle is disabled; grants already saved are preserved and reappear when the bundle is re-enabled.
 
 ## Pagination
 
@@ -153,8 +153,6 @@ Full CRUD at `/shift-claims` (`?store_id=&user_id=&shift_id=&status=` filters), 
 | POST | `/notifications/{id}/read` | mark one read |
 | DELETE | `/notifications/{id}` | ⚠️ currently just calls the same "mark read" logic — it does **not** delete the record. Documenting actual behavior, not the implied one. |
 
-### Feedbacks
-Full CRUD at `/feedbacks` (`?store_id=&shift_id=` filters), paginated.
 
 ### Notebook entries
 Full CRUD at `/notebook-entries` (Notebook bundle), the team notes shown on the dashboards.

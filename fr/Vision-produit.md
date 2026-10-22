@@ -2,7 +2,6 @@
 
 🌐 [English](../Product-Vision) · **Français** · [日本語](../ja/プロダクトビジョン)
 
-> Source de vérité : [`docs/vision.md`](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/vision.fr.md) dans le dépôt (aussi traduit en [EN](https://github.com/AudricSan/Kintai/blob/main/docs/vision.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/vision.ja.md)). Cette page reflète le contenu pour la navigation dans le wiki.
 
 ## La mission
 La mission de Kintai est de libérer les entreprises de retail et d'hôtellerie-restauration de petite et moyenne taille des contraintes d'une gestion des shifts archaïque. Elle offre un pont entre la « feuille Excel imprimée » et les systèmes ERP haut de gamme, avec une solution aussi simple que puissante.

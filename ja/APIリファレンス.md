@@ -39,7 +39,7 @@ Authorization: Bearer <token>
 
 ## 認可（RBAC）
 
-トークン認証に加えて、`ApiPermissionMiddleware` が `/api/v1/*` ルート（休暇・シフト交換・打刻・シフト募集・フィードバックといったバンドルのルートを含む）に動的RBACシステムを適用します。各ルートのルールは、ルート定義の `permission:` 引数にルート自身で宣言されています（`employees.view` や `timeoff.approve` のようなキー。`'public'` は「有効なトークンなら誰でも」の意味）。Coreは `config/routes.php`、バンドルはそのバンドルの `routes.php` にあります：
+トークン認証に加えて、`ApiPermissionMiddleware` が `/api/v1/*` ルート（休暇・シフト交換・打刻・シフト募集といったバンドルのルートを含む）に動的RBACシステムを適用します。各ルートのルールは、ルート定義の `permission:` 引数にルート自身で宣言されています（`employees.view` や `timeoff.approve` のようなキー。`'public'` は「有効なトークンなら誰でも」の意味）。Coreは `config/routes.php`、バンドルはそのバンドルの `routes.php` にあります：
 
 - トークンの所有者は、要求されたキーを付与するロールを持っている必要があります。リクエストが店舗を対象とする場合（ルート・クエリ・ボディの `store_id` パラメータ）、そのキーは**その店舗に対して**付与されている必要があります（またはグローバルスコープの割り当てを通じて）。
 - **「self」ルール：** 一部のルートは `self` とマークされています — 対象の `user_id`（ルート、クエリ、またはJSONボディのパラメータ）がトークン所有者自身であれば、権限は不要です。たとえば、誰でも**自分自身の**打刻（`POST /timeclocks/clock-in`）や自分の休暇申請の一覧取得（`GET /timeoff-requests?user_id=<自分>`）ができますが、他のユーザーに対する操作にはマップされたキーが必要です。
@@ -47,7 +47,7 @@ Authorization: Bearer <token>
 - Owner システムロールは、暗黙的にすべてのキーを付与します。
 - 拒否時のレスポンス：`403 {"error": "Permission insuffisante : <key> requise.", "code": "FORBIDDEN"}`。
 
-ロールとその権限は、Owner が **設定 › 役割**（[役割と権限](役割と権限)を参照）で管理します。オプションのバンドルが提供する権限カテゴリ（`timeoff`、`swaps`、`timeclock`、`open_shifts`、`feedbacks`、`notebook` など）は、バンドルが無効の間はこの画面から非表示になります。すでに保存された権限は保持され、バンドルの再有効化時に再表示されます。
+ロールとその権限は、Owner が **設定 › 役割**（[役割と権限](役割と権限)を参照）で管理します。オプションのバンドルが提供する権限カテゴリ（`timeoff`、`swaps`、`timeclock`、`open_shifts`、`notebook` など）は、バンドルが無効の間はこの画面から非表示になります。すでに保存された権限は保持され、バンドルの再有効化時に再表示されます。
 
 ## ページネーション
 
@@ -139,8 +139,6 @@ Authorization: Bearer <token>
 | POST | `/notifications/{id}/read` | 1件既読にする |
 | DELETE | `/notifications/{id}` | ⚠️ 現在は「既読にする」ロジックを呼び出すだけで、レコードは**削除されません**。想定される動作ではなく、実際の動作を記載しています。 |
 
-### フィードバック
-`/feedbacks`（`?store_id=&shift_id=` フィルタ）で完全なCRUD、ページネーションあり。
 
 ### ノートの項目
 `/notebook-entries` での完全なCRUD（ノートバンドル）。ダッシュボードに表示されるチームノートです。

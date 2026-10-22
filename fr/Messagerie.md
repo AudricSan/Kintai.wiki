@@ -28,4 +28,4 @@ La messagerie est une boîte de réception interne simple entre personnes des m�
 La messagerie peut être désactivée pour un seul magasin dans sa carte **Fonctionnalités** ([Gérer les magasins](Gerer-les-magasins#fonctionnalités)), ou pour toute l'instance dans **Paramètres › Bundles**. Permissions : *Messagerie › voir / envoyer / supprimer* ([Rôles et permissions](Roles-et-permissions)).
 
 ---
-Voir aussi : [Notifications](Notifications), [Feedback](Feedback)
+Voir aussi : [Notifications](Notifications)

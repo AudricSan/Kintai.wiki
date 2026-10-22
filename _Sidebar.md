@@ -18,7 +18,6 @@
 - [Open Shifts & Swaps](Open-Shifts-and-Swaps)
 - [Time Clock & Payroll](Time-Clock-and-Payroll)
 - [Messaging](Messaging)
-- [Feedback](Feedback)
 
 **Manager Guide**
 - [Shift Scheduling](Shift-Scheduling)

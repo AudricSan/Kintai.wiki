@@ -33,4 +33,4 @@ Détails de mise en place : [E-mail et push](E-mail-et-push) et [Tâches planifi
 Les préférences existent aussi via `GET|PUT /api/v1/users/{user_id}/notification-preferences` ([Référence API](Reference-API)). Les auteurs de bundles déclarent leurs types avec `Bundle::notificationTypes()` et les marquent lus depuis leurs pages de détail : voir [Créer un bundle](Creer-un-bundle).
 
 ---
-Voir aussi : [Feedback](Feedback), [Messagerie](Messagerie), [Installer l'application](Installer-l-application)
+Voir aussi : [Messagerie](Messagerie), [Installer l'application](Installer-l-application)

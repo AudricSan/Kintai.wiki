@@ -18,7 +18,6 @@ Les bundles officiels, chacun dans son dépôt `kintai-bundle-{slug}` (README in
 | **Carnet de notes** (`notebook`) | notes d'équipe sur les tableaux de bord, épinglage, expiration automatique | [Tableau de bord](Tableau-de-bord) |
 | **Annuaire des collègues** (`team-directory`) | profil enrichi (photo, bio, compétences, langues, loisirs) et annuaire par magasin | [Profil et préférences](Profil-et-preferences) |
 | **Photos de magasin** (`store-photos`) | envoi hebdomadaire de photos du magasin | [Photos de magasin](Photos-de-magasin) |
-| **Feedback** (`feedback`) | retours des employés avec note, anonymat possible | [Feedback](Feedback) |
 | **Validation du planning de demain** (`planning-check`) | fenêtre quotidienne demandant aux managers de confirmer les shifts de demain, PDF au patron | [Validation du planning](Validation-du-planning-de-demain) |
 
 Chaque bundle déclare la version du contrat dont il a besoin ([Contrat de bundle](Contrat-de-bundle)) ; un bundle tiers apparaît dans le marché avec cette mention.

@@ -10,7 +10,7 @@ Ce wiki est organisé selon qui vous êtes. Disponible en English, Français et 
 [Visite guidée](Visite-guidee) · [Glossaire](Glossaire) · [FAQ](Questions-frequentes)
 
 ## J'utilise Kintai au quotidien (employé)
-[Profil et préférences](Profil-et-preferences) · [Tableau de bord](Tableau-de-bord) · [Carnet de notes](Carnet-de-notes) · [Notifications](Notifications) · [Agendas : iCal et Google](Agendas-iCal-et-Google-Agenda) · [Installer l'application](Installer-l-application) · [Disponibilités et congés](Disponibilites-et-conges) · [Shifts ouverts et échanges](Shifts-ouverts-et-echanges) · [Pointage et paie](Pointage-et-paie) · [Messagerie](Messagerie) · [Feedback](Feedback)
+[Profil et préférences](Profil-et-preferences) · [Tableau de bord](Tableau-de-bord) · [Carnet de notes](Carnet-de-notes) · [Notifications](Notifications) · [Agendas : iCal et Google](Agendas-iCal-et-Google-Agenda) · [Installer l'application](Installer-l-application) · [Disponibilités et congés](Disponibilites-et-conges) · [Shifts ouverts et échanges](Shifts-ouverts-et-echanges) · [Pointage et paie](Pointage-et-paie) · [Messagerie](Messagerie)
 
 ## Je gère un magasin (manager)
 [Planification des shifts](Planning-des-shifts) · [Demandes et approbations](Demandes-et-approbations) · [Validation du planning de demain](Validation-du-planning-de-demain) · [Rapports journaliers et documents RH](Rapports-journaliers-et-documents-RH) · [Photos de magasin](Photos-de-magasin)

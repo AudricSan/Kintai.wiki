@@ -20,6 +20,8 @@
 
 **Does Kintai work offline?** The installed app opens and shows an offline page; actions need the network, except clocking in and out with the Time Clock bundle, which is queued and sent when you are back online.
 
+**How do I report a problem or suggest something?** Use **Report an issue** in the footer of any page: write a title and a description and send. The report is **published publicly on GitHub** (an issue on the project), so never include personal or confidential information. There is no in-app feedback form.
+
 **Where are my backups?** `storage/backups/`; see [Backups and Updates](Backups-and-Updates).
 
 More help: [Troubleshooting](Troubleshooting).

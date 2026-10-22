@@ -52,7 +52,6 @@ Le Core fournit quatre groupes ; chaque [bundle](Bundles) activé ajoute les sie
 | Photos de magasin | voir, créer, modifier, supprimer | Photos de magasin |
 | Carnet de notes | voir, créer, gérer | Carnet de notes |
 | Validation du planning de demain | voir, soumettre, approuver, réglages | Validation du planning de demain |
-| Feedback | voir, modifier, supprimer | Feedback |
 
 **Réservé à l'Owner, jamais délégable :** les paramètres de l'instance, les rôles, les langues, les bundles, la licence, les sauvegardes et les mises à jour.
 
@@ -68,7 +67,7 @@ Une personne peut détenir des rôles différents dans des magasins différents 
 
 ## Ce que chacun peut toujours faire pour soi
 
-Quel que soit son rôle, chacun peut pointer son arrivée et son départ, demander ses propres congés, rédiger et soumettre son propre rapport journalier et envoyer un feedback. Les permissions de gestion ne comptent que pour les données des autres.
+Quel que soit son rôle, chacun peut pointer son arrivée et son départ, demander ses propres congés, rédiger et soumettre son propre rapport journalier. Les permissions de gestion ne comptent que pour les données des autres.
 
 ## Bon à savoir
 

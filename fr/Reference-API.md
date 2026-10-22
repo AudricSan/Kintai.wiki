@@ -39,7 +39,7 @@ Gestion des tokens :
 
 ## Autorisation (RBAC)
 
-Au-delà de l'authentification par token, `ApiPermissionMiddleware` applique le système RBAC dynamique aux routes `/api/v1/*`, y compris celles des bundles (congés, échanges, pointage, bourse aux shifts, feedbacks). La règle est déclarée sur chaque route, dans l'argument `permission:` de sa définition (une clé comme `employees.view` ou `timeoff.approve` ; `'public'` signifie « tout jeton valide »), dans `config/routes.php` pour le Core et dans le `routes.php` du bundle pour les bundles :
+Au-delà de l'authentification par token, `ApiPermissionMiddleware` applique le système RBAC dynamique aux routes `/api/v1/*`, y compris celles des bundles (congés, échanges, pointage, bourse aux shifts). La règle est déclarée sur chaque route, dans l'argument `permission:` de sa définition (une clé comme `employees.view` ou `timeoff.approve` ; `'public'` signifie « tout jeton valide »), dans `config/routes.php` pour le Core et dans le `routes.php` du bundle pour les bundles :
 
 - Le porteur du token doit détenir un rôle accordant la clé requise. Si la requête cible un magasin (paramètre `store_id` de route, de query ou du corps), la clé doit être accordée **pour ce magasin** (ou via une affectation de portée globale).
 - **Règle « self » :** certaines routes sont marquées `self` — si le `user_id` ciblé (paramètre de route, de query ou du corps JSON) est celui du porteur du token, aucune permission n'est exigée. Par exemple, chacun peut pointer **pour lui-même** (`POST /timeclocks/clock-in`) ou lister ses propres demandes de congé (`GET /timeoff-requests?user_id=<moi>`), mais agir sur un autre utilisateur exige la clé mappée.
@@ -47,7 +47,7 @@ Au-delà de l'authentification par token, `ApiPermissionMiddleware` applique le 
 - Le rôle système Owner accorde implicitement toutes les clés.
 - En cas de refus : `403 {"error": "Permission insuffisante : <clé> requise.", "code": "FORBIDDEN"}`.
 
-Les rôles et leurs permissions sont gérés par le Owner dans **Paramètres › Rôles** (voir [Rôles et permissions](Roles-et-permissions)). Les catégories de permissions portées par un bundle optionnel (`timeoff`, `swaps`, `timeclock`, `open_shifts`, `feedbacks`, `notebook`…) sont masquées de cet écran tant que leur bundle est désactivé ; les permissions déjà enregistrées sont préservées et réapparaissent à la réactivation du bundle.
+Les rôles et leurs permissions sont gérés par le Owner dans **Paramètres › Rôles** (voir [Rôles et permissions](Roles-et-permissions)). Les catégories de permissions portées par un bundle optionnel (`timeoff`, `swaps`, `timeclock`, `open_shifts`, `notebook`…) sont masquées de cet écran tant que leur bundle est désactivé ; les permissions déjà enregistrées sont préservées et réapparaissent à la réactivation du bundle.
 
 ## Pagination
 
@@ -139,8 +139,6 @@ CRUD complet sur `/shift-claims` (filtres `?store_id=&user_id=&shift_id=&status=
 | POST | `/notifications/{id}/read` | marquer un lu |
 | DELETE | `/notifications/{id}` | ⚠️ appelle actuellement la même logique « marquer lu » — ne supprime **pas** l'enregistrement. On documente le comportement réel, pas celui suggéré par le nom. |
 
-### Feedbacks
-CRUD complet sur `/feedbacks` (filtres `?store_id=&shift_id=`), paginé.
 
 ### Entrées du carnet
 CRUD complet sur `/notebook-entries` (bundle Carnet de notes), les notes d'équipe affichées sur les tableaux de bord.

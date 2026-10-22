@@ -2,37 +2,49 @@
 
 🌐 [English](../Business-Model) · **Français** · [日本語](../ja/ビジネスモデル)
 
-> Source de vérité : [`docs/business-model.md`](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/business-model.fr.md) dans le dépôt (aussi traduit en [EN](https://github.com/AudricSan/Kintai/blob/main/docs/business-model.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/business-model.ja.md)).
+## Open core, service payant
 
-## Stratégie de monétisation : open core, service payant
+L'intégralité du code de Kintai — le Core et chaque bundle — est en **AGPL-3.0**, et rien dans le dépôt n'est propriétaire. Le revenu vient de trois choses : les **licences** qui relèvent les limites de la formule gratuite, le fait d'**exploiter** Kintai pour des clients qui préfèrent ne pas le faire eux-mêmes, et les **services de support et de mise en place**.
 
-L'intégralité du code de Kintai — cœur et bundles (Messagerie, Rapports journaliers, et tout ce qui sera ajouté ensuite) — est en AGPL-3.0. Rien dans le dépôt n'est propriétaire. L'auto-hébergement est gratuit : sans licence, une instance tourne sur la **formule gratuite** (1 magasin actif, 15 employés actifs, 4 bundles actifs à la fois), appliquée localement sans appel réseau. Une **licence** relève ces limites ; chaque licence porte ses propres chiffres ([Bundles](Bundles#plan-et-licence)). Le revenu provient des licences et du fait d'**exploiter** Kintai pour des clients qui préfèrent ne pas le faire eux-mêmes.
+### 1. La formule gratuite et les licences
 
-### 1. SaaS géré (principale source de revenus)
-Le même code open source, exploité et maintenu pour le compte du client : déploiement et provisioning automatisés (`scripts/provision.php`), sauvegardes et mises à jour de sécurité gérées, gestion SSL/domaine, choix du canal de mise à jour (Stable/Bêta).
+L'auto-hébergement est gratuit. Sans licence, une instance tourne sur la **formule gratuite** : **1 magasin actif, 15 employés actifs et 4 bundles actifs** à la fois. Les limites sont appliquées localement, sans appel réseau.
 
-### 2. Support & services d'implémentation
-Onboarding et migration de données depuis des tableurs ou d'anciens outils ; configuration sur mesure (règles de magasin, paramètres de déduction de paie, traductions) ; contrats de support prioritaire pour les clients Enterprise auto-hébergés.
+Une **licence** relève ces limites. Elle se vend par **paliers** — *Starter*, *Pro* et *Business*. Un palier est un jeu de chiffres sur trois dimensions :
 
-### 3. Tarification SaaS par paliers
-Chaque palier exécute le même code open source ; aucune fonctionnalité n'est cachée dans le code. Ce qui diffère, c'est la formule : les limites de la formule gratuite (voir ci-dessus), les chiffres portés par une licence et, sur le SaaS géré, ce qui est activé et supporté par défaut pour le client. Le tableau ci-dessous est le positionnement visé — les prix ne sont pas définitifs :
+| Dimension | Ce qu'elle plafonne |
+|---|---|
+| `max_stores` | magasins actifs |
+| `max_employees` | employés actifs |
+| `max_bundles` | bundles actifs en même temps |
 
-| Palier | Prix | Limites principales |
-| --- | --- | --- |
-| Community | Gratuit | Auto-hébergement, fonctionnalités de base |
-| Pro | XX €/mois | Fonctionnalités avancées, sauvegardes, support standard |
-| Business | XX €/mois | Multi-utilisateurs, SSO, API avancée, support prioritaire |
-| Enterprise | Sur devis | Déploiement dédié, SLA, support premium, fonctionnalités sur mesure |
+Une dimension que la licence ne mentionne pas est **illimitée**. Les chiffres sont copiés sur la licence au moment de son émission : modifier un palier plus tard ne change jamais les licences déjà vendues. L'Owner saisit la clé dans **Paramètres › Licence**, qui affiche la formule, la date d'expiration et l'utilisation actuelle de chaque limite ([Bundles](Bundles#plan-et-licence)).
+
+Les noms et prix des paliers sont gérés dans le **License Manager** (le projet de licences distinct qui sert Kintai) ; ils ne sont pas figés dans le code, donc cette page ne donne aucun chiffre. Consultez la page d'achat pour les offres en cours.
+
+### 2. Vente automatique
+
+Le License Manager vend les licences tout seul : le client paie par **Stripe Checkout** et reçoit sa clé par e-mail. Un palier peut être un achat **unique** ou un **abonnement** ; un renouvellement prolonge la licence et un **remboursement total la révoque**. Seuls les paliers payants qui ont un prix peuvent être achetés.
+
+### 3. SaaS managé
+
+Le même code open source, exploité et maintenu pour le compte du client : provisionnement automatisé (`scripts/provision.php`), sauvegardes et mises à jour de sécurité gérées, gestion du SSL et du domaine, choix du canal de mise à jour. Voir [Multi-Tenancy](Multi-Tenancy).
+
+### 4. Services de support et de mise en place
+
+Accompagnement et reprise de données depuis des tableurs ou d'anciens outils ; configuration sur mesure (règles de magasin, cotisations de paie, traductions) ; support prioritaire pour les clients auto-hébergés.
 
 ## Avantage concurrentiel
-- **Efficacité des coûts :** une stack PHP légère maintient des coûts d'hébergement — et des prix — bas.
-- **Flexibilité hybride :** un même client peut démarrer sur le SaaS géré et passer à l'auto-hébergement plus tard, ou l'inverse, sans réécriture.
-- **Liberté de sortie :** le code étant AGPL et chaque tenant ayant sa propre base de données, les clients sont retenus par la qualité de service, pas par le verrouillage des données.
+
+- **Coût maîtrisé :** une pile PHP légère garde les coûts d'hébergement — et les prix — bas.
+- **Souplesse hybride :** un client peut démarrer sur le SaaS managé et passer plus tard à l'auto-hébergement, ou l'inverse, sans réécriture.
+- **Liberté de sortie :** le code est AGPL et chaque client a sa propre base de données ; les clients restent grâce à la qualité de service, pas parce que leurs données sont verrouillées.
 
 ## Stratégie de croissance
-- **Inbound :** visibilité open source sur GitHub, contenu technique et démo publique.
-- **Vente directe :** prospection ciblée des réseaux multi-sites (retail, hôtellerie-restauration et autres secteurs à shifts) souhaitant abandonner les tableurs.
-- **Écosystème de partenaires :** des tiers peuvent proposer des services « d'implémentation Kintai » au-dessus du même socle open source.
+
+- **Entrante :** visibilité open source sur GitHub, contenus techniques, démo publique.
+- **Vente directe :** prospection de réseaux multi-sites du commerce, de la restauration et d'autres métiers à shifts qui quittent les tableurs.
+- **Écosystème de partenaires :** des tiers peuvent proposer des services « mise en place de Kintai » sur le même open core.
 
 ---
-Voir aussi : [Vision produit](Vision-produit), [Multi-Tenancy](Multi-Tenancy)
+Voir aussi : [Vision produit](Vision-produit), [Bundles](Bundles), [Multi-Tenancy](Multi-Tenancy)

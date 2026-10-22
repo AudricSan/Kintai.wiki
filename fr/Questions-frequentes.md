@@ -20,6 +20,8 @@
 
 **Kintai fonctionne-t-il hors ligne ?** L'application installée s'ouvre et affiche une page hors ligne ; les actions nécessitent le réseau, sauf pointer l'arrivée et le départ avec le bundle Pointage, mis en attente puis envoyés au retour de la connexion.
 
+**Comment signaler un problème ou faire une suggestion ?** Utilisez **Signaler un problème** dans le pied de page de n'importe quelle page : saisissez un titre et une description, puis envoyez. Le signalement est **publié publiquement sur GitHub** (une issue du projet) : n'y mettez jamais d'information personnelle ou confidentielle. Il n'y a pas de formulaire de feedback dans l'application.
+
 **Où sont mes sauvegardes ?** Dans `storage/backups/` ; voir [Sauvegardes et mises à jour](Sauvegardes-et-mises-a-jour).
 
 Plus d'aide : [Dépannage](Depannage).

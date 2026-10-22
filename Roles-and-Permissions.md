@@ -52,7 +52,6 @@ The Core provides four groups; every enabled [bundle](Bundles) adds its own, and
 | Store photos | view, create, update, delete | Store Photos |
 | Notebook | view, create, manage | Notebook |
 | Tomorrow's schedule check | view, submit, approve, settings | Planning Check |
-| Feedback | view, update, delete | Feedback |
 
 **Owner-only, never delegable:** instance settings, roles, languages, bundles, license, backups and updates.
 
@@ -68,7 +67,7 @@ A person can hold different roles in different stores (Manager in store A, Emplo
 
 ## Things people can always do for themselves
 
-Whatever their role, everybody can clock themselves in and out, request their own leave, write and submit their own daily report and send feedback. Management permissions only matter for other people's data.
+Whatever their role, everybody can clock themselves in and out, request their own leave, write and submit their own daily report. Management permissions only matter for other people's data.
 
 ## Good to know
 

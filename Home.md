@@ -10,7 +10,7 @@ This wiki is organised by who you are. Available in English, Français and 日�
 [Quick Tour](Quick-Tour) · [Glossary](Glossary) · [FAQ](FAQ)
 
 ## I use Kintai every day (employee)
-[Profile & Preferences](Profile-and-Preferences) · [Dashboard](Dashboard) · [Notebook](Notebook) · [Notifications](Notifications) · [Calendars: iCal & Google](Calendars-and-iCal) · [Install the App](Install-the-App) · [Availability & Time Off](Availability-and-Time-Off) · [Open Shifts & Swaps](Open-Shifts-and-Swaps) · [Time Clock & Payroll](Time-Clock-and-Payroll) · [Messaging](Messaging) · [Feedback](Feedback)
+[Profile & Preferences](Profile-and-Preferences) · [Dashboard](Dashboard) · [Notebook](Notebook) · [Notifications](Notifications) · [Calendars: iCal & Google](Calendars-and-iCal) · [Install the App](Install-the-App) · [Availability & Time Off](Availability-and-Time-Off) · [Open Shifts & Swaps](Open-Shifts-and-Swaps) · [Time Clock & Payroll](Time-Clock-and-Payroll) · [Messaging](Messaging)
 
 ## I manage a store (manager)
 [Shift Scheduling](Shift-Scheduling) · [Requests & Approvals](Requests-and-Approvals) · [Tomorrow's Schedule Check](Planning-Check) · [Daily Reports & HR Docs](Daily-Reports-and-HR-Documents) · [Store Photos](Store-Photos)

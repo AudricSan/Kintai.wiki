@@ -1,6 +1,6 @@
 # Multi-Tenancy
 
-🌐 [English](../Multi-Tenancy) · **Français** · [日本語](../ja/Multi-Tenancy)
+🌐 [English](../Multi-Tenancy) · **Français** · [日本語](../ja/マルチテナンシー)
 
 > Source de vérité : [`docs/multi-tenancy.md`](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/multi-tenancy.fr.md) dans le dépôt (aussi traduit en [EN](https://github.com/AudricSan/Kintai/blob/main/docs/multi-tenancy.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/multi-tenancy.ja.md)).
 
@@ -24,12 +24,12 @@ Chaque tenant tourne sur sa propre instance applicative dédiée, garantissant q
 
 ## Gestion du cycle de vie
 - **Provisioning :** mise en place automatisée de la BDD, du `.env` et du compte admin initial — voir [Installation](Installation).
-- **Mises à jour :** gérées via l'orchestrateur ; les tenants peuvent choisir différents canaux (Stable vs. Bêta) — voir [Sauvegardes et mises à jour](Backups-and-Updates).
+- **Mises à jour :** gérées via l'orchestrateur ; les tenants peuvent choisir différents canaux (Stable vs. Bêta) — voir [Sauvegardes et mises à jour](Sauvegardes-et-mises-a-jour).
 - **Sauvegardes :** chaque base de données tenant est sauvegardée indépendamment, permettant une restauration granulaire.
 
 ## Logique inter-magasins
 Puisqu'un propriétaire gère tous ses magasins au sein d'une seule base de données, les opérations multi-magasins restent simples :
-- **Gestion globale des utilisateurs :** un utilisateur appartient au tenant et se voit attribuer des rôles par magasin — voir [Gérer les employés](Managing-Employees).
+- **Gestion globale des utilisateurs :** un utilisateur appartient au tenant et se voit attribuer des rôles par magasin — voir [Gérer les employés](Gerer-les-employes).
 - **Reporting centralisé :** comparer les coûts de personnel ou les ventes entre magasins est une simple requête SQL native au sein de la BDD du tenant.
 - **Partage du personnel :** les employés peuvent facilement être planifiés sur plusieurs magasins appartenant au même tenant.
 
@@ -39,4 +39,4 @@ Ce modèle est le socle de la portabilité des données de Kintai :
 - Aucun script d'« extraction » n'est nécessaire pour séparer ses données de celles des autres utilisateurs.
 
 ---
-Voir aussi : [Stratégie base de données](Database-Strategy), [Vue d'ensemble sécurité](Security-Overview)
+Voir aussi : [Stratégie base de données](Strategie-base-de-donnees), [Vue d'ensemble sécurité](Vue-d-ensemble-securite)

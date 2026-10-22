@@ -1,39 +1,63 @@
 # Daily Reports and HR Documents
 
-🌐 **English** · [Français](fr/Daily-Reports-and-HR-Documents) · [日本語](ja/Daily-Reports-and-HR-Documents)
+🌐 **English** · [Français](fr/Rapports-journaliers-et-documents-RH) · [日本語](ja/日報と人事書類)
 
-## Daily Reports (bundle)
+Four [bundles](Bundles-Catalog) cover the paperwork of a store: **Daily Reports**, **Hiring Reports**, **Resignation Reports** and **Salary Reports**. Each is optional and has its own permissions ([Roles and Permissions](Roles-and-Permissions)).
 
-Bundle: `src/Bundles/DailyReport/`, feature key `daily-report` (see [Feature Flags and Bundles](Activity-Log-and-Settings#feature-flags-and-bundles)).
+## Daily Reports
 
-Each report tracks per-store, per-day KPIs: `sales_total`, `customer_count`, `labor_cost`, `waste_total`, free-text notes, plus a JSON `data` bag for anything else. One report per store/day (enforced by a unique constraint).
+**Requires:** the `daily-report` bundle. **Where:** menu **Reports › Daily Reports** (all stores) or a store's own list.
 
-**Workflow: draft → submitted → validated**, governed by `DailyReportPermissionService`, which now reads the dynamic RBAC permission catalog (`daily_reports.*` — see [Security Overview](Security-Overview#authorization-rbac)) instead of the legacy `store_user.role` string. Per-store JSON settings (`daily_report_settings`) still cover everything that isn't an authorization concern: mail recipients, `auto_send_on_validate`, `auto_validate_time`, reminder time, "no report" alert time, displayed columns, cumulative mode.
+A daily report records the day's figures for one store: **sales**, **customers**, **labour cost**, **waste / loss**, and notes to share with the team. There is one report per store and day, and you cannot create one for a past date. The report also shows the shifts of the day.
 
-- Creating and submitting your **own** report is always self-service — any store member can do it once the feature is enabled for that store, no permission required (same self-service pattern as clocking yourself in or requesting your own time off).
-- Editing, validating, sending the mail, or deleting **any** report (or someone else's) requires the matching permission (`daily_reports.update`/`.approve`/`.delete`) granted through a role — global or store-scoped — from `/admin/roles`.
-- Viewing the report list/detail requires `daily_reports.view`, or falls back to self-service (your own reports only) for plain store members.
-- Once validated, the report can be emailed — and if `auto_send_on_validate` is set, this happens automatically.
+### The workflow
 
-**PDF export:** `DailyReportPdfService` renders the report through mPDF (locale resolved from author → store → French default).
+1. **Draft** — anybody who works in the store can create and fill **their own** report: **New report**, enter the figures, save.
+2. **Submitted** — **Submit** sends it for validation. People who can validate are notified ("Report awaiting validation").
+3. **Validated** — someone with the *approve* permission clicks **Validate**; the **PDF** is generated and the author is notified. A validated report is locked.
 
-**Email delivery:** `DailyReportMailService` builds an inline HTML summary, attaches the PDF, sends via the app's mailer — only if `mail_recipients` is configured.
+You can also **edit** and **delete** reports according to the *update* / *delete* permissions, **download the PDF**, and **Send by mail** to the store's recipients (the PDF is attached).
 
-**Scheduled auto-validation:** `DailyReportAutoValidateService`, invoked by `scripts/auto-validate-reports.php`, meant to run hourly via cron (or the `/cron/auto-validate` endpoint — see [Backups and Updates](Backups-and-Updates#scheduled-jobs)). For each active store, if the current hour matches `auto_validate_time` and yesterday's report isn't validated yet, it validates it and — if configured — generates the PDF and emails it.
+The list can be viewed **by day** or **by store**, and filtered by month, year and store.
 
-Routes: `/admin/stores/{id}/daily-reports*` (create/show/edit/submit/validate/send-mail/pdf/delete/settings), a global "all reports" view at `/admin/daily-reports`, and a full API mirror under `/api/v1/daily-reports*`.
+### Settings of a store
 
-## HR Documents (each its own bundle)
+Open **Settings** on a store's daily reports:
 
-`HiringReport`, `ResignationReport`, and `SalaryReport` each live in their own bundle (`src/Bundles/HiringReport/`, `src/Bundles/ResignationReport/`, `src/Bundles/SalaryReport/`) — despite the naming similarity, none of them are part of the DailyReport bundle. They used to share one generic Core controller (`AdminReportController`, with an internal `repo(string $type)` dispatch); that controller is gone, replaced by three bundle controllers (`AdminHiringReportController`, `AdminResignationReportController`, `AdminSalaryReportController`) sharing their CRUD/PDF logic via a reusable `HasStaffReportCrud` trait. Access is governed by the standard [Roles and Permissions](Roles-and-Permissions) system (`documents.*` for hiring/resignation, `payroll.*` for salary).
+| Setting | Effect |
+|---|---|
+| **Feature enabled** | Turns daily reports on or off for this store |
+| **Calculation mode** | *Per day* (each report is one day), *Cumulative, automatic* (Kintai adds the previous days), or *Cumulative, entered* (you type totals that already include the previous days) |
+| **Mail recipients** | One e-mail per line. Without any, sending by mail is disabled |
+| **Auto-send** | Sends the e-mail automatically when a report is validated |
+| **Schedule columns** | Which columns appear in the "next-day shifts" preview of the form |
 
-- **Hiring report** (採用報告書): new-hire paperwork — name, furigana, birth date, address, guarantor, etc. Core still auto-generates one on every employee creation (standard form and Excel quick-create) regardless of whether this bundle is enabled — disabling it only removes the browse/edit/PDF UI, not that generation or the underlying data.
-- **Resignation report** (退職報告書): also **deactivates the user account** on save (and can reactivate them later, or permanently delete the account together with the report).
-- **Salary report** (給与報告書): a payroll summary — see [Time Clock and Payroll](Time-Clock-and-Payroll#salary-reports) for the custom date range, calculation-detail modal, and employee-scoped reports. Its create-form preset reads the DailyReport bundle's data to pre-fill the month's sales total — a bundle-to-bundle dependency, so salary-report creation assumes DailyReport stays enabled.
+Who can create, submit, validate or delete reports is decided per role, not here.
 
-PDF export for these three uses its own mPDF setup with **explicit CJK font detection** (bundled `NotoSansJP-Regular.ttf`, falling back to Windows-installed Japanese fonts) — a more robust CJK path than the DailyReport bundle's PDF service.
+### Automatic validation and reminders
 
-Routes: `/admin/stores/{id}/reports/{hiring|resignation|salary}` (CRUD + PDF), plus global `/reports/resignation` and `/reports/salary` (all stores).
+The `auto-validate` [scheduled task](Scheduled-Tasks) validates reports left unvalidated after their store's deadline hour, then sends the PDF if auto-send is on. If a report has not been submitted late in the day, the author sees the banner "Today's daily report has not been submitted yet".
+
+## Hiring Reports
+
+**Requires:** the `hiring-report` bundle. **Where:** **Reports › Hiring Reports**.
+
+The new-hire paperwork (採用報告書) of an employee: identity, contact, guarantor and employment data (hire date, hired by, tax class Kou/Otsu). While the bundle is on, a report is **created automatically** each time you add an employee ([Managing Employees](Managing-Employees)); you can then browse, edit, delete and print it as a PDF.
+## Resignation Reports
+
+**Requires:** the `resignation-report` bundle. **Where:** **Reports › Resignation Reports**, or the **Resignation report** shortcut on an employee's page.
+
+Records a departure (退職報告書): **resignation date**, **person in charge**, **resignation notice**. The employee's account is **deactivated on the resignation date** (immediately if that date is today or past) by the `resignation-deactivate` scheduled task or when you save.
+
+Deleting a report offers two choices: **reactivate the employee and delete the report**, or **permanently delete the employee and the report**. An employee can also be **reactivated** later from the report.
+
+## Salary Reports
+
+**Requires:** the `salary-report` bundle. **Where:** **Reports › Salary Reports**, or **Salary report** on an employee's page. Needs the *Payroll › generate* permission.
+
+A monthly payroll summary per store or per employee, pre-filled from shifts and daily reports and exported as a PDF (給与報告書). Full explanation in [Time Clock and Payroll](Time-Clock-and-Payroll#salary-reports).
+
+All these documents are PDFs with Japanese fonts included, ready to print or archive.
 
 ---
-See also: [Time Clock and Payroll](Time-Clock-and-Payroll), [Activity Log and Settings](Activity-Log-and-Settings)
+See also: [Time Clock and Payroll](Time-Clock-and-Payroll), [Store Photos](Store-Photos), [Notifications](Notifications)

@@ -1,6 +1,6 @@
 # Multi-Tenancy
 
-🌐 **English** · [Français](fr/Multi-Tenancy) · [日本語](ja/Multi-Tenancy)
+🌐 **English** · [Français](fr/Multi-Tenancy) · [日本語](ja/マルチテナンシー)
 
 > Source of truth: [`docs/multi-tenancy.md`](https://github.com/AudricSan/Kintai/blob/main/docs/multi-tenancy.md) in the repo (also translated to [FR](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/multi-tenancy.fr.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/multi-tenancy.ja.md)).
 

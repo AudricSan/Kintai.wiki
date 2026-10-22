@@ -1,6 +1,6 @@
 # Creating a bundle
 
-🌐 **English** · [Français](fr/Creating-a-Bundle) · [日本語](ja/Creating-a-Bundle)
+🌐 **English** · [Français](fr/Creer-un-bundle) · [日本語](ja/バンドルを作成する)
 
 This document is for anyone writing a Kintai bundle meant to be **distributed independently** — its own Git repository, its own version history, installable from `/admin/bundles/market` without ever touching Kintai's own codebase. It doesn't cover the older, still-supported pattern of dropping a bundle directly into `src/Bundles/` inside the main repo (see [Architecture](Architecture) → "Modular Bundles" for that) — that path is still scanned for a bundle dropped in by hand, but every official bundle is distributed the way described here and a new bundle, especially a third-party one, should be too.
 

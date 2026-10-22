@@ -1,6 +1,6 @@
 # Bundles Catalog
 
-🌐 **English** · [Français](fr/Bundles-Catalog) · [日本語](ja/Bundles-Catalog)
+🌐 **English** · [Français](fr/Catalogue-des-bundles) · [日本語](ja/バンドル一覧)
 
 The official bundles, each in its own repository `kintai-bundle-{slug}` (README included). Install them from the [bundle market](Bundles); the free plan allows 4 at once.
 

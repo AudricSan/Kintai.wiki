@@ -1,42 +1,59 @@
 # Managing Employees
 
-🌐 **English** · [Français](fr/Managing-Employees) · [日本語](ja/Managing-Employees)
+🌐 **English** · [Français](fr/Gerer-les-employes) · [日本語](ja/従業員の管理)
 
-Controller: `AdminUserController` (`src/UI/Controller/Web/Staff/AdminUserController.php`).
+**Who:** managers and Owners with the *Employees* permissions (view / create / update / delete — see [Roles and Permissions](Roles-and-Permissions)). **Where:** menu **HR › Staff**.
 
-## Roles
+## The staff list
 
-Authorization is dynamic RBAC, not a hardcoded role string — see [Roles and Permissions](Roles-and-Permissions) for the full model (roles, permission categories, assignments, scoping). In short: a user's access comes from their **role assignments** (`role_assignments`), each either global (Owner-style, unrestricted) or scoped to a specific store, and each role grants a configurable set of permissions edited at `/admin/roles`. There is no more hardcoded `staff`/`manager`/`admin` selector in the UI.
+The list shows each person with their store(s), role, status, **hours per month**, average hours per week and **estimated pay** (or "no rate configured").
 
-Enforced by `PermissionMiddleware` (web): a global assignment → unrestricted; a store-scoped assignment → `managed_store_ids` narrowed to the stores where the relevant permission is granted; neither → redirected to `/employee` (`AdminMiddleware`) or `403 Forbidden` for a specific action the viewer's role doesn't cover.
+- **Search** by name. It also understands readings: typing a romanised name finds someone whose name is written in kana or kanji, using the furigana fields.
+- **Filter** by store, including *Without store*. Filters apply instantly, there is no filter button.
+- **Export** the list as **PDF** or **JSON** (respects the store filter).
+- **Employee statistics** opens the detailed hours and pay figures of a person.
 
-## Creating an employee
+Managers only see the people of the stores they manage.
 
-Route: `POST /admin/users` (`storeUser()`). Fields include name, email, phone, `employee_code` (unique), plus HR fields — `furigana_last_name`/`furigana_first_name` are **required** (not just `last_name`/`first_name`), gender, tax classification, birth date, address, guarantor, etc. Email and employee code are checked for availability live as you type (`user-form-live-check.js`, debounced AJAX against `/admin/users/check-email` / `/admin/users/check-employee-code`).
+## Adding an employee
 
-**No email invite is sent.** If the password field is left blank, a temporary password is auto-generated from the lastname+firstname+employee-code (transliterated to ASCII) — communicate it to the employee out of band. `resetPassword()` simply sets the password to the literal `'0000'`, also with no email. Whoever signs in with `0000` (or any password under 8 characters) sees a reminder banner on every page and a pop-up at each login until they choose a new one (`PasswordReminderMiddleware`); the app stays usable, but the API refuses to issue them a token.. The Excel-import flow has its own `quickCreateUser()` shortcut that auto-generates a `@kintai.local` placeholder email if none is given.
+1. **New user** (top right).
+2. Fill the form, in cards:
+   - **Identity** — last name, first name and their **furigana** (both required), optional display name (left empty it becomes "Last name First name"), gender, birth date, tax class (甲乙), education.
+   - **Contact** — e-mail, phone, mobile, postal code, address.
+   - **Guarantor** — name and phone.
+   - **Employee** — employee code (optional, unique; the person can sign in with their code and the store code), **identification colour** (used in the schedule), *Visible on the schedule*, status.
+   - **Password** — see below.
+   - **Store and role** — choose the store and the role. Choosing the Owner role hides the store, since Owner covers the whole organisation.
+3. Save. The e-mail and employee code are checked while you type: if one is already used, the form says so before you submit.
 
-The creation form's **Role** selector lists every dynamic role — Owner included — in one list (see [Roles and Permissions](Roles-and-Permissions#assigning-a-role-to-a-user)); picking Owner hides the store selector since that role applies organization-wide.
+If the [Hiring Reports](Bundles-Catalog) bundle is on, a hiring report is created automatically.
 
-## The employee edit page
+### Passwords
 
-`/admin/users/{id}/edit` (`editUser()`/`updateUser()`). Reachable with just `employees.view`; actually saving requires `employees.update` — a viewer with only `employees.view` sees the page in **read-only mode** (fields disabled, a notice banner, no autosave) rather than a form that would reject their save.
+No e-mail invitation is sent. If you leave the password empty, the account gets the default password **`0000`**, and the person is asked to change it. Tell them in person.
 
-- **Identity/contact/HR info** — a grid of cards (identity, personal details, contact, guarantor, employee info incl. status/Owner toggle/password reset). Saves in the background as you edit (autosave on every field change, `user-form-autosave.js`) — the visible "Save"/"Cancel" pair at the bottom of the page is an explicit fallback, not the only way to save.
-- **Stores table** — one row per store × shift-type combination the employee is assigned to: store, role, social deductions (inline toggle, auto-saves), shift type, base rate, custom rate (inline input, auto-saves). Clicking a row opens a popup to change that membership's role, toggle deductions, or remove the member. "Assign to store" opens a picker modal instead of an always-visible inline form.
-- **Reports** — quick links to start a resignation or salary report for this employee, per store they belong to.
+Anyone still using `0000` (or any password under 8 characters) sees a reminder banner on every page and a pop-up at each sign-in until they choose a new one; they can still use the app, but cannot get an API token. **Reset password** on the employee page sets `0000` again.
 
-## Search
+## The employee page
 
-`/admin/users` supports name search including **kana/romaji-aware matching** against the furigana fields (`kana-search.js`) — typing a romanized name still matches an employee whose name is stored in katakana.
+Click a person to open them. With only the *view* permission the page is read-only; with *update*, **every change saves by itself** as you edit (a Save button remains as a fallback).
 
-## Store membership
+- **Identity, contact, guarantor, employee info** — same cards as the creation form. This is also where you switch the **Owner account** on or off (full access to the whole organisation) and **reset the password**.
+- **Stores table** — one row per store the person belongs to: store, role, **social deductions** (on/off), shift type, **base rate** and **personal rate**. Click a row to change the role, toggle deductions or remove the person from the store. **Assign to store** adds another store.
+- **Reports** — shortcuts to start a salary or resignation report for the person, per store (when those bundles are on).
 
-A user can belong to **multiple stores** (multiple `store_user` rows), each with its own role assignment, `staff_code`, `hire_date`, `contract_type`, `hourly_rates`, `is_active` flag, and `deduction_overrides`.
+### Hourly rates
 
-## Per-store hourly rates
+The pay of a shift is worked out in this order: a rate typed on the **shift** itself → the person's **personal rate** for that shift type → the **shift type's** default rate. Set a personal rate in the Stores table; override a single shift in the shift form ([Shift Scheduling](Shift-Scheduling#manual-adjustment)). The same calculation feeds the staff list, statistics, payslips and salary reports ([Time Clock and Payroll](Time-Clock-and-Payroll)).
 
-`UserShiftTypeRate` lets you set a personal hourly rate for a given employee + shift type combination (unique per user/shift-type pair), overriding that shift type's own default rate. Set/removed inline from the Stores table on the edit-user page (see above; `setUserRate()`/`deleteUserRate()`), or overridden per-shift — see [Shift Scheduling](Shift-Scheduling#manual-shift-adjustment). Used throughout stats and payslip calculations — see [Time Clock and Payroll](Time-Clock-and-Payroll).
+### Deduction overrides
+
+By default a person uses their store's social contribution rates ([Managing Stores](Managing-Stores#social-contributions)). Open **Deduction overrides** on a store membership to set different rates for this person only; **blank means the store rate**.
+
+## Several stores
+
+One person can belong to several stores with a different role, rate and status in each. To stop someone working without losing their record, set their status to *Inactive* rather than deleting them. When the Resignation Reports bundle is on, a resignation report records the departure and lets you reactivate the account later.
 
 ---
 See also: [Roles and Permissions](Roles-and-Permissions), [Managing Stores](Managing-Stores), [Time Clock and Payroll](Time-Clock-and-Payroll)

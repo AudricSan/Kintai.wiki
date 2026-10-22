@@ -1,47 +1,52 @@
 # Database Strategy
 
-🌐 **English** · [Français](fr/Database-Strategy) · [日本語](ja/Database-Strategy)
+🌐 **English** · [Français](fr/Strategie-base-de-donnees) · [日本語](ja/データベース戦略)
 
-> Source of truth: [`docs/database.md`](https://github.com/AudricSan/Kintai/blob/main/docs/database.md) in the repo (also translated to [FR](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/database.fr.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/database.ja.md)).
+**Who:** developers.
 
 ## Overview
-Kintai uses **Eloquent ORM** (`illuminate/database` ^13.19) as its sole data access layer. Supports SQLite (default, zero-config) and MySQL/MariaDB (production scale) — driver-agnostic, selected via `config/database.php`.
 
-## Eloquent ORM
+Kintai uses **Eloquent** (`illuminate/database`) as its only data layer. It runs on **SQLite** (the default, nothing to install, one file) or **MySQL / MariaDB** (more write concurrency, existing hosting), chosen by `config/database.php` and `config/database.local.php`. The code is driver-agnostic.
 
-**Initialization** — bootstrapped by `DatabaseServiceProvider` via `Illuminate\Database\Capsule\Manager`.
+## Models
 
-**Models** (`src/Domain/Eloquent/`) — 36 `final` Eloquent models, all following the same pattern: `$guarded = []`, `$timestamps = false`, no behavior beyond relationships/casts. Grouped by domain:
+`src/Domain/Eloquent/` holds the Core's `final` models (38 files, including `Casts/`). They all follow the same pattern: `$guarded = []`, `$timestamps = false`, and nothing but relationships and casts. They cover:
 
-- **Tenancy:** `User`, `Store`, `StoreUser`
-- **Scheduling:** `Shift`, `ShiftType`, `Availability`, `ShiftClaim`, `ShiftSwapRequest`
-- **Time & pay:** `Timeclock`, `TimeoffRequest`, `UserShiftTypeRate`, `StoreDeductionSetting`
-- **Daily reports & HR:** `DailyReport`, `HiringReport`, `ResignationReport`, `SalaryReport`, `Feedback`
-- **Communication:** `MessageThread`, `ThreadMessage`, `ThreadParticipant`, `Notification`
-- **System & settings:** `ActivityEntry`, `AppSetting`, `ApiToken`, `CronToken`, `IcalToken`, `PasswordResetToken`, `ImportAlias`, `StoreFeature`, `StoreImportSetting`, `StorePhotoImage`, `StorePhotoSubmission`, `UserDashboardPref`, `UserNavPref`
-- **i18n:** `Language`, `Translation` — legacy models, no longer read at runtime: translations are served from `lang/*.json` via `JsonLanguageRepository`/`JsonTranslationRepository`. Known tech debt, slated for removal.
+- **People and places:** `User`, `Store`, `StoreUser`, `RouteSlug`
+- **Roles:** `Role`, `RoleAssignment`, `RolePermission`
+- **Scheduling:** `Shift`, `ShiftType`, `ShiftTypeStore`, `ShiftDeletionLog`, `Availability`
+- **Pay:** `UserShiftTypeRate`, `StoreDeductionSetting`
+- **Store settings:** `StoreFeature`, `StoreImportSetting`, `ImportAlias`
+- **Dashboard and navigation:** `UserDashboardPref`, `UserDashboardLayout`, `RoleDashboardLayout`, `UserNavPref`
+- **Notifications:** `Notification`, `NotificationPreference`, `WebPushSubscription`, `DevicePushToken`
+- **Calendars:** `IcalToken`, `CalendarConnection`, `CalendarEventLink`, `CalendarSyncQueueItem`
+- **Access and system:** `ActivityEntry`, `AppSetting`, `ApiToken`, `CronToken`, `PasswordResetToken`, `RememberToken`
+- **Bundles:** `InstalledBundle`, `BundleRegistry`
 
-The full, current list is always the source of truth: `ls src/Domain/Eloquent/`.
+`ls src/Domain/Eloquent/` is always the up-to-date list. **Each bundle owns its own models, repositories and tables**; they live in the bundle, not here. Translations are not in the database: they are read from `lang/*.json` ([Activity Log and Settings](Activity-Log-and-Settings#languages)).
 
-**Repository Pattern** — 30 repository interfaces in `src/Core/Repositories/`, bound to their implementation in `RepositoryServiceProvider`. Controllers and services must **never** use Eloquent models directly — only via injected repository interfaces. Almost all implementations wrap Eloquent models; the `Language`/`Translation` interfaces are the exception, bound to JSON-file-backed repositories instead (their `Database*Repository` counterparts still exist on disk but are unused dead code, predating the JSON migration — pending cleanup).
+## Repositories
 
-## Migration System
-PHP-based, unified — one migration file covers both SQLite and MySQL, no raw SQL and no per-driver duplication.
+`src/Core/Repositories/` has 31 interfaces, bound to `Database*Repository` implementations in `RepositoryServiceProvider` (a bundle binds its own in its own provider). Controllers and services depend on the **interface only** and never use a model or a concrete repository directly. When you add a feature that stores data: write the interface, the implementation, bind it.
 
-- **Location:** `database/migrations/php/` (41 migrations)
-- **Runner:** `php scripts/db-migrate.php`
-- **Base class:** `kintai\Core\Database\Migration`
-- **Idempotency:** guarded with `$this->schema()->hasTable()` — safe to run repeatedly
+## Migrations
 
-## Supported Drivers
-- **SQLite:** default. Zero-config, file-based — good fit for a single-tenant deployment.
-- **MySQL/MariaDB:** for higher write concurrency or existing hosting infrastructure.
+PHP files, **one file for both drivers** — no raw SQL, no duplicates per driver.
 
-> **SQLite does not enforce `ON DELETE CASCADE` here** — dependent rows are deleted explicitly in repository code, so behavior stays consistent across both drivers. Keep this in mind if you're adding a new repository that deletes a parent row: delete children explicitly.
+- **Where:** `database/migrations/php/` (101 files). Bundles carry their own migrations, run by `BundleMigrationRunner`.
+- **Format:** `return new class(...) extends kintai\Core\Database\Migration` with `up()` and `down()`.
+- **Idempotent:** guard with `hasTable()` / `hasColumn()` so re-running is harmless.
+- **Run:** `php scripts/db-migrate.php` (apply) or `--dry-run` (list pending Core and bundle migrations). The web installer, the provisioner and the in-app update run them too. `MigrationRunner` records applied files in a `migrations` table.
 
-## Backup & Portability
-- Every instance can trigger a full SQL dump (`BackupService`) covering both database and uploaded files — see [Backups and Updates](Backups-and-Updates).
-- Because each tenant is a single, self-contained database, moving to self-hosting is just the DB dump + the Kintai source — no extraction step needed.
+New instances should be correct from their creation: fix the schema in the creating migration first, and add an aligning migration only for instances that already exist.
+
+## SQLite and cascades
+
+SQLite does **not** enforce `ON DELETE CASCADE` here. Repositories delete dependent rows explicitly, so behaviour is the same on both drivers. When you write a repository that deletes a parent row, delete its children yourself.
+
+## Backup and portability
+
+`BackupService` makes a zip of the database (SQLite file, or a SQL export for MySQL) plus uploads — see [Backups and Updates](Backups-and-Updates). Each customer being one self-contained database, moving to self-hosting is the dump plus the Kintai files.
 
 ---
-See also: [Architecture](Architecture), [Multi-Tenancy](Multi-Tenancy)
+See also: [Architecture](Architecture), [Multi-Tenancy](Multi-Tenancy), [Installation](Installation)

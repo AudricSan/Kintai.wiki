@@ -1,78 +1,86 @@
 # Installation
 
-🌐 [English](../Installation) · **Français** · [日本語](../ja/Installation)
+🌐 [English](../Installation) · **Français** · [日本語](../ja/インストール)
 
-Kintai peut être installé de deux façons : l'**installeur web** (auto-hébergé, en quelques clics) ou le **provisioner CLI** (scriptable, par ex. pour un nouveau tenant SaaS). Les deux convergent vers les mêmes étapes : créer/configurer la base de données, exécuter les migrations, créer le compte admin, écrire un fichier de verrou.
+**Qui :** la personne qui héberge Kintai. Deux façons d'installer, avec le même résultat : l'**installateur web** (par clics) ou le **provisionneur en ligne de commande** (scriptable).
 
-## Prérequis
+## Avant de commencer
 
-L'installeur web **vérifie ces prérequis avant de démarrer** et liste en clair ce qui manque (version de PHP, extensions, dossiers inscriptibles) :
-- PHP 8.3+
-- Composer 2.x
-- Extensions PHP : `pdo_sqlite` et/ou `pdo_mysql`, `mbstring`, `gd`, `intl`
-- SQLite (zéro config) ou MySQL/MariaDB
+Il vous faut un serveur web (Apache ou Nginx, ou XAMPP sur un poste) qui sert le dossier `public/`, et :
 
-## Installeur web (`public/install.php`)
+| Prérequis | Détail |
+|---|---|
+| PHP | 8.3 ou plus récent |
+| Extensions obligatoires | `pdo`, `mbstring`, et au moins un pilote de base de données : `pdo_sqlite` ou `pdo_mysql` |
+| Extensions recommandées | `openssl`, `zip`, `curl`, `gd` — sans elles l'installateur fonctionne, mais certaines fonctions sont dégradées (téléchargement de bundles, push, envoi d'images) |
+| Dossiers inscriptibles | `config/`, `storage/`, et le fichier `.env` (ou la racine du projet pour qu'il puisse être créé) |
+| Base de données | SQLite (rien à installer) ou MySQL / MariaDB |
 
-1. Visitez l'URL de l'app — si `storage/installed.lock` existe déjà, vous êtes redirigé vers `/` immédiatement (l'installeur refuse de tourner deux fois).
-2. Remplissez le formulaire : prénom/nom admin, email, mot de passe (8 caractères min.), driver de base de données (`sqlite` ou `mysql`), et — pour MySQL — hôte/port/base/utilisateur/mot de passe. Une case « exécuter les données de seed » est aussi disponible.
-3. À la soumission :
-   - **MySQL uniquement** : l'installeur se connecte sans sélectionner de base et exécute `CREATE DATABASE IF NOT EXISTS ... utf8mb4/utf8mb4_unicode_ci`.
-   - Écrit `config/database.local.php` — un tableau PHP brut (via `var_export`) avec le driver choisi et les détails de connexion. Ce fichier n'est **jamais commité** dans le dépôt (voir [Stratégie base de données](Database-Strategy)).
-   - **SQLite uniquement** : crée `storage/app/` et un fichier `database.sqlite` vide si absent (Eloquent refuse de se connecter à un fichier SQLite qui n'existe pas encore).
-   - Démarre le framework et exécute chaque migration en attente (`MigrationRunner::run()`).
-   - Si le seed a été demandé, exécute chaque fichier `*.sql` sous `database/seeds/{driver}/` par ordre alphabétique.
-   - Crée l'utilisateur admin (bcrypt, coût 12), `is_admin = 1`.
-   - Écrit `storage/installed.lock` (un jeton hexadécimal aléatoire de 64 caractères) — c'est ce que les futures requêtes vérifient pour refuser de relancer l'installeur.
-4. En cas de succès, vous êtes redirigé vers `/` après 2 secondes.
-5. En cas d'exception, l'installeur revient en arrière en supprimant `config/database.local.php` et `storage/installed.lock`, pour permettre de réessayer sans risque.
+L'archive de release contient déjà le dossier `vendor/`. Composer n'est nécessaire que si vous installez depuis le dépôt Git : lancez d'abord `composer install`.
 
-## Provisioner CLI (`scripts/provision.php`)
+L'installateur vérifie tout cela à son ouverture. Il liste chaque point avec une coche ou une croix ; une croix bloquante (« Prérequis manquants : l'installation est impossible ») désactive le bouton d'installation tant que vous ne l'avez pas corrigée.
 
-Équivalent scriptable de l'installeur web — utilisé pour le provisioning automatisé de tenants (orchestration SaaS) ou des installations auto-hébergées sans interface.
+## Installateur web
+
+1. Ouvrez `https://votre-site.example/install.php`. Si Kintai est déjà installé, vous êtes renvoyé vers l'accueil : l'installateur ne s'exécute jamais deux fois.
+2. Choisissez la **langue** de l'instance. Elle devient la langue par défaut de tout le monde, jusqu'à ce que chacun choisisse la sienne. Changer de langue ne fait que réafficher la page.
+3. Renseignez le **compte propriétaire** : prénom, nom, e-mail, mot de passe (8 caractères minimum) et sa confirmation. Le propriétaire (Owner) a tous les droits.
+4. Choisissez la **base de données** :
+   - **SQLite** — rien d'autre à remplir ; le fichier est créé dans `storage/app/`.
+   - **MySQL / MariaDB** — hôte, port, nom de la base (lettres, chiffres, `_` et `$`, 64 caractères maximum), utilisateur et mot de passe. La base est créée si elle n'existe pas.
+5. Cochez éventuellement **Ajouter des données de démonstration** (2 magasins, 6 comptes, 2 semaines de planning). Les comptes sont listés à la fin de l'installation, tous avec le même mot de passe, connu de tous et affiché sur la page. Pour essayer Kintai uniquement — jamais sur une vraie instance.
+6. Cliquez sur **Installer Kintai**.
+
+Ensuite, dans cet ordre : la langue est enregistrée dans `.env` ; la base est préparée ; `config/database.local.php` est écrit ; toutes les migrations s'exécutent ; les données de démonstration sont ajoutées si demandé ; le propriétaire est créé ; l'adresse publique du site est enregistrée (elle sert aux liens des e-mails) ; le marqueur d'installation `storage/installed.lock` est écrit.
+
+Si quoi que ce soit échoue, l'installateur **annule tout ce qu'il a écrit** et affiche une erreur expliquée ; le détail technique va dans `storage/logs/error.log`. Vous pouvez corriger la cause et réessayer. Un fichier SQLite qui contient déjà des tables est refusé plutôt qu'écrasé.
+
+En cas de succès, vous êtes connecté en tant que propriétaire et redirigé vers l'[Assistant d'installation](Assistant-d-installation) après quelques secondes (immédiatement accessible par le lien quand des comptes de démonstration sont affichés).
+
+## Provisionneur en ligne de commande
+
+Pour les installations scriptées ou sans interface (et pour provisionner un client, voir [Multi-Tenancy](Multi-Tenancy)) :
 
 ```bash
 php scripts/provision.php \
     --admin-email=admin@example.com \
-    --admin-password=secret \
-    [--admin-first-name=Admin] \
-    [--admin-last-name=Demo] \
+    --admin-password='un-mot-de-passe-long' \
+    [--admin-first-name=Admin] [--admin-last-name=Owner] \
+    [--app-url=https://kintai.example.com] \
+    [--locale=en|fr|ja] \
     [--db-driver=sqlite|mysql] \
-    [--db-host=127.0.0.1] \
-    [--db-port=3306] \
-    [--db-name=kintai] \
-    [--db-user=root] \
-    [--db-pass=] \
-    [--db-prefix=kt_] \
-    [--seed] \
-    [--force]
+    [--db-host=127.0.0.1] [--db-port=3306] [--db-name=kintai] \
+    [--db-user=root] [--db-pass=] [--db-prefix=kt_] \
+    [--seed] [--force]
 ```
 
-Chaque option a aussi une variable d'environnement de secours (même nom, en majuscules, ex. `ADMIN_EMAIL`, `DB_DRIVER`). `--admin-email`/`--admin-password` sont obligatoires (le script sort en code 1 si absents) ; `--force` permet de re-provisionner par-dessus un `installed.lock` existant.
+- `--admin-email` et `--admin-password` sont obligatoires ; le mot de passe suit la même règle des 8 caractères.
+- Chaque option peut aussi venir d'une variable d'environnement (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, `APP_URL`, `APP_LOCALE`, `DB_DRIVER`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_PREFIX`…).
+- `--seed` ajoute les données de démonstration ; `--force` autorise l'exécution malgré un marqueur d'installation existant.
 
-Étapes : créer `storage/{app,logs,backups}` → (MySQL) créer la base → écrire `config/database.local.php` → démarrer + migrer → seed optionnel → créer l'admin (bcrypt coût 12) → écrire `storage/app/version.json` (`version`, `installed_at`, `updated_at`) → écrire `storage/installed.lock`.
+## Après l'installation
 
-## Après l'installeur
+1. Terminez l'[Assistant d'installation](Assistant-d-installation) (organisation, premier magasin, e-mail, notifications, sauvegardes, licence, bundles).
+2. Mettez en place les [tâches planifiées](Taches-planifiees).
+3. Configurez l'[e-mail et le push](E-mail-et-push).
+4. Changez le mot de passe par défaut `0000` de tout compte créé depuis la liste du personnel — Kintai le rappelle aux personnes concernées tant qu'elles ne l'ont pas fait.
 
-Vous êtes connecté en tant qu'Owner et dirigé vers l'[Assistant d'installation](Setup-Wizard) (organisation, premier magasin, e-mail, notifications, sauvegardes, bundles, licence). Planifiez ensuite les [tâches](Scheduled-Tasks).
+## Appliquer les migrations à la main
 
-## Exécuter les migrations manuellement
+Après avoir copié vous-même de nouveaux fichiers (la [mise à jour](Sauvegardes-et-mises-a-jour) intégrée le fait pour vous) :
 
 ```bash
-php scripts/db-migrate.php
+php scripts/db-migrate.php --dry-run   # liste les migrations en attente (Core et bundles), ne change rien
+php scripts/db-migrate.php             # les applique
 ```
 
-Démarre le framework et appelle `MigrationRunner::run()`. Il scanne `database/migrations/php/*.php` par ordre alphabétique, ignore les migrations déjà enregistrées dans la table `migrations`, et exécute le reste. Chaque fichier de migration `return` une classe anonyme héritant de `kintai\Core\Database\Migration` avec des méthodes `up()`/`down()`, protégées par des vérifications `hasTable()` pour permettre une relance sans risque.
+## Ce que l'installation laisse sur le disque
 
-> **Note :** d'anciennes docs (et les exemples d'usage historiques de ce script) mentionnent un flag `--dry-run`. Dans l'état actuel du code, `scripts/db-migrate.php` **n'accepte aucun argument CLI** — le flag n'est pas implémenté. Pour prévisualiser les migrations en attente, comparez plutôt `database/migrations/php/` à la table `migrations`.
+| Chemin | Contenu | Dans Git ? |
+|---|---|---|
+| `config/database.local.php` | pilote et identifiants de la base | non |
+| `.env` | au minimum la langue de l'instance (`APP_LOCALE`) | non |
+| `storage/app/database.sqlite` | la base (SQLite uniquement) | non |
+| `storage/installed.lock` | marqueur d'installation | non |
 
-## Ce qui est écrit sur disque
-
-| Chemin | Écrit par | Commité dans git ? |
-| --- | --- | --- |
-| `config/database.local.php` | Installeur / provisioner | Non — généré à l'installation |
-| `storage/app/database.sqlite` | Installeur (driver SQLite uniquement) | Non |
-| `storage/installed.lock` | Installeur / provisioner | Non |
-| `storage/app/version.json` | Provisioner / processus de mise à jour auto | Non |
-
-Voir [Déploiement](Deployment#fichiers-de-configuration) pour la liste complète des fichiers `config/*.php`.
+Voir [Déploiement](Deploiement) pour les fichiers de configuration et les variables d'environnement, et [Dépannage](Depannage) en cas de problème.

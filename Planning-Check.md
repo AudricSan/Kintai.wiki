@@ -1,6 +1,6 @@
 # Tomorrow's Schedule Check
 
-🌐 **English** · [Français](fr/Planning-Check) · [日本語](ja/Planning-Check)
+🌐 **English** · [Français](fr/Validation-du-planning-de-demain) · [日本語](ja/翌日シフトの確認)
 
 **Who:** store managers (submit), approvers (validate), Owners · **Requires:** the `planning-check` bundle (contract `^1.27`) · **Permissions:** `planning_check.view`, `.submit`, `.approve`, `.settings`, all store-scoped.
 

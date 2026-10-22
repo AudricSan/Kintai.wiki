@@ -1,16 +1,32 @@
 # Store Photos
 
-🌐 **English** · [Français](fr/Store-Photos) · [日本語](ja/Store-Photos)
+🌐 **English** · [Français](fr/Photos-de-magasin) · [日本語](ja/店舗写真)
 
-**Requires:** the `store-photos` bundle · **Who:** managers and Owners.
+**Requires:** the `store-photos` bundle · **Who:** people whose role has the *Store photos* permissions (view / create / update / delete — [Roles and Permissions](Roles-and-Permissions)). **Where:** menu **Reports › Photos**.
 
-A weekly photo check-in per store (for instance to document the condition of the sales floor).
+A photo check-in documents the state of the sales floor, usually once a week, so that head office can see it without being there.
 
-- A **submission** has a week label, notes and a retention period (14 days by default, adjustable in the page's settings), and holds one or more images.
-- Upload images (jpg, jpeg, png, gif, webp) all at once or one after another. Each is **compressed automatically to 300 KB or less** (lower JPEG quality first, then downscaling); images with transparency are re-encoded as lossless PNG. A file that is not a real image is refused.
-- Only administrators can delete a submission (files and records).
+## Sending photos
 
-Where: `/admin/photos`. Permissions are granted per role ([Roles and Permissions](Roles-and-Permissions)).
+1. **New submission**.
+2. Choose the **store** and the **week**, and optionally add **notes**.
+3. **Select photos** (several at once). A progress bar shows the upload; when it is done you are taken to the submission. The total size of one submission is limited to **40 MB** — send fewer or smaller photos if you hit the limit.
+4. On the submission page you can **rotate** a picture left or right if it came out sideways.
+
+## Looking at them
+
+The list shows submissions with their store, week and photo count; filter by day. Open one to see its pictures and notes. **Delete** removes the submission, its photos and its record (needs the *delete* permission).
+
+## Retention and cleanup
+
+Old photos do not pile up forever. Under **Photo Settings**:
+
+| Setting | Effect |
+|---|---|
+| **Retention period (days)** | After this many days (14 by default) a submission is **archived**: its photos are compressed into an archive and a notification ("Photos archived") is sent |
+| **Cleanup delay (days)** | After the retention period **plus** this delay (7 by default), the archive is **permanently deleted** |
+
+Do this with the `photo-retention` [scheduled task](Scheduled-Tasks); without it nothing is archived or deleted. The notification tells you how many days remain, so you can download what you need first.
 
 ---
 See also: [Daily Reports and HR Documents](Daily-Reports-and-HR-Documents), [Bundles Catalog](Bundles-Catalog)

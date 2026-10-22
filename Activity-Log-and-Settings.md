@@ -1,28 +1,58 @@
 # Activity Log and Settings
 
-🌐 **English** · [Français](fr/Activity-Log-and-Settings) · [日本語](ja/Activity-Log-and-Settings)
+🌐 **English** · [Français](fr/Journal-d-activite-et-parametres) · [日本語](ja/活動ログと設定)
 
 ## Activity Log
 
-`ActivityEntry` model (table `activity_log`), viewed at `/admin/activity` — filterable by level, channel, action, resource type, user, store, date range, and free text, paginated 100/page. A separate tab tails the raw `storage/logs/error.log` file directly (distinct from the DB-backed activity log).
+**Who:** managers and Owners with the *Stores › view* permission. **Where:** menu **System › Activity Log**.
 
-Logged actions span nearly every write operation in the app: daily reports, HR reports, messages, feedback, store photos, language/translation edits, iCal token regeneration, PDF/iCal exports, Excel shift imports, owner settings changes, and more.
+The log answers "who did what, and when". It records sign-ins (including failed ones), creation and edits of staff and stores, shifts (created, moved, deleted, imported, conflicts resolved), shift types, backups, updates, settings changes, PDF / iCal exports, and API token creation or revocation. Each line shows the date and hour, the person, the action and the item concerned; open a line to see **what changed** (old value → new value) and the technical context.
 
-## App Settings
+Filters apply instantly, with no button: **level**, **channel**, **action**, **user**, **store**, **date range** and free-text search. Results are paginated.
 
-Despite the underlying model being named `AppSetting` (a generic string-keyed key/value table), the actual admin page is **Owner Settings** (`/admin/owner-settings`, `is_admin`-gated). Configurable today: `app_subtitle` (company name shown under the "Kintai" branding), `app_login_notice` (message on the login page), `app_support_email`, `backup_max_keep` (0–365), `backup_auto_enabled`. The same key-value store also backs feature-specific settings elsewhere (e.g. `photo_retention_days`/`photo_cleanup_delay` for [store photos](iCal-and-Store-Photos#store-photos)).
+- **Export CSV** downloads the filtered lines.
+- A second view shows the end of the server error file (`storage/logs/error.log`), handy when something fails. It is separate from the activity log.
+- Old lines are purged automatically (see *Log retention* below; the `log-purge` [scheduled task](Scheduled-Tasks) must run).
 
-## Languages / translations
+## Settings
 
-`/admin/languages` (`is_admin`-gated) manages the list of configured languages (add/set default/toggle active/delete — you can't deactivate or delete the current default, nor delete the last active language).
+**Who:** the Owner only. **Where:** menu **System › Settings**. Settings are organised in tabs:
 
-Actual **translation editing is JSON-file based**, not a database table: `JsonTranslationRepository` reads/writes `lang/{locale}.json` (plus `lang/languages.json` for the language list), pretty-printed with sorted keys. The "edit" page paginates/searches translation keys for a language and lets you upsert or delete a single key via AJAX (validated against `^[a-z0-9_.]+$`).
+| Tab | What you do there |
+|---|---|
+| **Settings** | Organisation identity and instance behaviour (below) |
+| **Notifications** | State of each channel (e-mail, browser push, mobile push), test notification, VAPID keys — see [E-mail and Push Setup](Email-and-Push-Setup) |
+| **Calendars** | Google Calendar connection for the whole instance — see [Calendars](Calendars-and-iCal) |
+| **Backups** | [Backups, restore, reset](Backups-and-Updates) |
+| **Updates** | [Updates and channel](Backups-and-Updates#updates) |
+| **Languages** | Languages and translations (below) |
+| **Bundles** | Enable bundles, catalog, registries — see [Bundles](Bundles) |
+| **Roles** | See [Roles and Permissions](Roles-and-Permissions) |
+| **License** | Plan and license key — see [Bundles](Bundles#plan-and-license) |
 
-## Feature Flags and Bundles
+### The Settings tab
 
-Bundles are auto-discovered (`BundleDiscoveryService` scans `src/Bundles/*/` — no config file lists them by hand). Whether a discovered bundle actually loads is a separate question, decided by `FeatureManager`: at boot, `LicenseServiceProvider` loads `enabled_features` into it, falling back to `config/license.php`'s `enabled_features` array when nothing is set for the instance, and `BundleServiceProvider` only mounts a bundle's routes/services if its feature key is enabled there.
+| Setting | Effect |
+|---|---|
+| **Company name** | Shown under "Kintai" in the sidebar and on the sign-in page |
+| **Support e-mail** | Contact address shown to users |
+| **Instance language** | Default language for everyone who has not chosen their own |
+| **Public URL of this instance** | Used in e-mail links and for Google Calendar. If `APP_URL` is set in `.env` it wins and the field is locked |
+| **Appearance** | Mascot (mix, Kitsune or Tanuki), theme colour, dark mode (automatic or manual) |
+| **Information message** | Text shown to everybody on the sign-in page; leave empty to show nothing |
+| **Maintenance mode** | Blocks every page for everyone except the Owner, with your message. Kintai turns it on by itself during updates |
+| **Automatic access log** | Also records every HTTP request in the activity log (channel "access") |
+| **Log retention (days)** | Entries older than this are purged; `0` keeps everything |
+| **API requests per minute** | Rate limit per API token (per IP without a token); `0` = no limit |
 
-**Owners toggle bundles in-app at `/admin/bundles`** (`BundleSettingsController`), stored per-instance in `app_settings.enabled_bundles` — no config-file edit or restart needed for a normal (official) bundle. `config/official-bundles.php` lists the bundle slugs actually maintained by the Kintai project; anything discovered but absent from that list shows up on `/admin/bundles` flagged as third-party, with a warning that it isn't maintained by the main project. This is a different, coarser-grained switch than the [per-store feature toggles](Managing-Stores#store-settings-separate-tables-same-form), which let one store disable a feature (e.g. "messages") even while its bundle is globally enabled.
+The maintenance banner at the top of the app cannot be dismissed while the mode is on.
+
+### Languages
+
+**Settings › Languages** lists the available languages (French, English and Japanese are built in).
+
+- **Add** a language, **activate / deactivate** it, or **delete** it. You cannot deactivate or delete the default language, nor delete the last active one.
+- **Edit translations** opens a searchable list of every text of the interface for that language; changes are saved key by key. Translations are plain files (`lang/xx.json`) that an [update](Backups-and-Updates#updates) replaces with the ones shipped in the release: keep a copy of any text you customised, and re-apply it after updating.
 
 ---
-See also: [Architecture](Architecture#modular-bundles), [Security Overview](Security-Overview)
+See also: [Roles and Permissions](Roles-and-Permissions), [Security Overview](Security-Overview), [Scheduled Tasks](Scheduled-Tasks)

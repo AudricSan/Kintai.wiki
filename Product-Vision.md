@@ -1,6 +1,6 @@
 # Product Vision
 
-🌐 **English** · [Français](fr/Product-Vision) · [日本語](ja/Product-Vision)
+🌐 **English** · [Français](fr/Vision-produit) · [日本語](ja/プロダクトビジョン)
 
 > Source of truth: [`docs/vision.md`](https://github.com/AudricSan/Kintai/blob/main/docs/vision.md) in the repo (also translated to [FR](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/vision.fr.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/vision.ja.md)). This page mirrors it for wiki browsing.
 
@@ -20,7 +20,7 @@ Kintai targets small-to-medium organizations that schedule shift-based, multi-si
 
 ## Strategic Pillars
 - **Lightweight Core:** a fast, PHP-native core that runs on anything from a cheap VPS to a managed container.
-- **Modular by design, open by default:** advanced features (Messaging, Daily Reports, and future additions) live as feature-flagged bundles rather than bloating the core — but every bundle ships AGPL-3.0 in the repository, free to self-host.
+- **Modular by design, open by default:** advanced features (Messaging, Daily Reports, and future additions) live as feature-flagged bundles rather than bloating the core — but every bundle ships AGPL-3.0 in its own repository and can be self-hosted, within the limits of the free plan unless you hold a license ([Business Model](Business-Model)).
 - **Trust-based Growth:** attract customers through open-source transparency, retain them through the convenience and reliability of managed SaaS orchestration — never through code they can't otherwise access.
 
 ## The Future

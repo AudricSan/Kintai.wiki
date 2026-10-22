@@ -10,6 +10,7 @@
 **Employee Guide**
 - [Profile & Preferences](Profile-and-Preferences)
 - [Dashboard](Dashboard)
+- [Notebook](Notebook)
 - [Notifications](Notifications)
 - [Calendars: iCal & Google](Calendars-and-iCal)
 - [Install the App](Install-the-App)
@@ -21,6 +22,7 @@
 
 **Manager Guide**
 - [Shift Scheduling](Shift-Scheduling)
+- [Requests & Approvals](Requests-and-Approvals)
 - [Tomorrow's Schedule Check](Planning-Check)
 - [Daily Reports & HR Docs](Daily-Reports-and-HR-Documents)
 - [Store Photos](Store-Photos)

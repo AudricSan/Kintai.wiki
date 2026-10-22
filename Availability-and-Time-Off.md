@@ -1,21 +1,34 @@
 # Availability and Time Off
 
-🌐 **English** · [Français](fr/Availability-and-Time-Off) · [日本語](ja/Availability-and-Time-Off)
+🌐 **English** · [Français](fr/Disponibilites-et-conges) · [日本語](ja/勤務可能時間と休暇)
 
 ## Weekly availability
 
-`Availability`: `user_id`, `store_id`, `day_of_week` (0–6), `start_time`, `end_time`, `is_available`.
+**Who:** every employee, for themself. **Where:** your name in the top bar › **Profile** › **Availability** tab.
 
-There is **no dedicated admin controller** for editing an employee's availability — it's self-service only, from the employee's own profile page (`POST /employee/profile/availability`). Saving replaces all existing rows for that store: one row per day-of-week, either `is_available = 1` with the chosen times, or a placeholder `00:00–23:59`/`is_available = 0` row. A REST API (`AvailabilityController`) exists for programmatic CRUD if you need admin-side tooling — see [API Reference](API-Reference#availabilities).
+State when you can work: for each store you belong to and each day of the week, mark yourself **available** and enter your hours, or leave the day unavailable. Saving a store's availability replaces what you entered before for that store.
 
-## Time-off requests
+Availability is information, not a restriction: Kintai does not block a shift outside it. It is stored with your profile and exposed to other tools through the [API](API-Reference#availabilities); the schedule screens do not display it yet, so managers who want it should ask people to tell them as well.
 
-`TimeoffRequest`: `user_id`, `store_id`, `start_date`, `end_date`, `type` (`vacation`/`sick`/`personal`/`unpaid`/`other`), `status` (default `pending`), `reason`, `admin_note`, `processed_by`/`processed_at`.
+## Time off
 
-- **Employees** submit a request (`/employee/timeoff`, stays `pending`) and can cancel it while still pending.
-- **Admins** (`/admin/timeoff`) can approve or refuse a pending request (notifies the employee either way), or create a time-off **directly as approved** on behalf of an employee (e.g. imposed leave/sick note) — bypassing the request stage entirely. Deleting a time-off entry works regardless of its status, useful for pulling an approved leave back off the calendar.
+**Requires:** the `timeoff` bundle. **Where:** menu **Requests › Time-off**.
 
-Approved time-off blocks creating a shift for that employee on the same date — see [Shift Scheduling](Shift-Scheduling#creating-and-viewing-shifts).
+### Asking for leave (employee)
+
+1. **New leave** — choose the store if needed, the **type** (vacation, sick, personal, unpaid, other), the dates **From / To**, and an optional **reason** ("Ex: wedding, doctor…").
+2. Send. The request is **Pending** and your managers are notified ("Time off request pending").
+3. You are notified when it is approved or refused, with who handled it and when. While it is pending you can **cancel** it ("Cancel this request?").
+
+### Handling requests (manager)
+
+**Requests › Time-off** lists the requests. **Approve** or **Reject** a pending one; the employee is notified either way. Approved leave appears on the **calendar**, in the staff planning, in iCal feeds and in statistics.
+
+You can also **Create a leave** for someone directly — it is added as already approved, useful for imposed leave or a sick note — and **delete** a leave at any time, which removes it from the calendar.
+
+**Approved leave blocks scheduling:** you cannot create, edit or move a shift onto a day when the employee has approved leave.
+
+Permissions: *Time off › view / create / update / approve / delete*. Requesting your own leave never needs a permission.
 
 ---
-See also: [Shift Scheduling](Shift-Scheduling), [Open Shifts and Shift Swaps](Open-Shifts-and-Swaps)
+See also: [Shift Scheduling](Shift-Scheduling), [Open Shifts and Swaps](Open-Shifts-and-Swaps), [Profile and Preferences](Profile-and-Preferences)

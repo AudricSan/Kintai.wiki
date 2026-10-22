@@ -1,12 +1,12 @@
 # API Reference
 
-🌐 **English** · [Français](fr/API-Reference) · [日本語](ja/API-Reference)
+🌐 **English** · [Français](fr/Reference-API) · [日本語](ja/APIリファレンス)
 
 `/api/v1/*` is a versioned, stateless REST API. Almost every endpoint requires a Bearer token; a few are public (see below).
 
 ## Rate limiting
 
-Every `/api/*` route (bundle routes included) is limited to **300 requests per minute per token** by default; the Owner changes the value in *Owner settings → API* (`0` disables the limit). Without a token, the limit applies per IP address, and each IP is also capped at 10 times the limit whatever the token. Responses carry `X-RateLimit-Limit` and `X-RateLimit-Remaining`; above the limit the API answers `429` with a `Retry-After` header (seconds).
+Every `/api/*` route (bundle routes included) is limited to **300 requests per minute per token** by default; the Owner changes the value in **Settings › Settings** (*API requests per minute*, `0` disables the limit). Without a token, the limit applies per IP address, and each IP is also capped at 10 times the limit whatever the token. Responses carry `X-RateLimit-Limit` and `X-RateLimit-Remaining`; above the limit the API answers `429` with a `Retry-After` header (seconds).
 
 ## Request validation
 
@@ -35,20 +35,20 @@ Token management:
 - `GET /api/v1/auth/tokens` — list your tokens (token value stripped).
 - `DELETE /api/v1/auth/tokens/{id}` — revoke a specific token (404 if it isn't yours).
 
-**Public, no token required:** `GET /api/v1/ping` (health check), `POST /api/v1/auth/login` (rate-limited: 5 attempts / 5 min per IP, same throttling as the web login form — `429` past that).
+**Public, no token required:** `GET /api/v1/ping` (health check), `POST /api/v1/auth/login` (failed attempts are limited like the web sign-in form: 20 per IP or 10 per account within 15 minutes, then `429`).
 
 ## Authorization (RBAC)
 
-Beyond token authentication, `ApiPermissionMiddleware` enforces the dynamic RBAC system on `/api/v1/*` routes, including the bundle routes (time-off, swaps, timeclock, shift claims, feedbacks, daily reports). The rule for each route is declared in `config/api-permissions.php` (route name → permission key from `PermissionCatalog`, e.g. `employees.view`, `timeoff.approve`):
+Beyond token authentication, `ApiPermissionMiddleware` enforces the dynamic RBAC system on `/api/v1/*` routes, including the bundle routes (time-off, swaps, timeclock, shift claims, feedbacks, daily reports). The rule is declared on each route itself, in the `permission:` argument of the route definition (a key such as `employees.view` or `timeoff.approve`; `'public'` means "any valid token"), in `config/routes.php` for the Core and in the bundle's own `routes.php` for bundles:
 
 - The token holder must own a role granting the required key. If the request targets a store (`store_id` route, query, or body parameter), the key must be granted **for that store** (or through a global-scope assignment).
 - **Self rule:** some routes are marked `self` — if the targeted `user_id` (route, query, or JSON-body parameter) is the token holder, no permission is required. For example anyone can clock **themselves** in (`POST /timeclocks/clock-in`) or list their own time-off requests (`GET /timeoff-requests?user_id=<me>`), but acting on another user requires the mapped key.
 - **Membership rule:** some Daily Reports routes are marked `membership` — if the token holder is a member of the targeted store (`store_id` query/body parameter — required, see below), no permission is required. This is a coarse entry gate for self-service (any store member can create/view/edit/submit their own daily report); the fine-grained check (draft-only, author-only) is enforced by the controller on top of it.
 - Routes absent from the map only require a valid token: the `auth.*` routes, plus `notifications.*` and `messages.*`, which are strictly scoped to the token holder by their controllers.
 - The Owner system role implicitly grants every key.
-- Failure returns `403 {"error": "Permission insuffisante : <key> requise.", "code": "FORBIDDEN"}`.
+- Failure returns `403 {"error": "<message naming the required key>", "code": "FORBIDDEN"}`.
 
-Roles and their grants are managed by the Owner under **Admin → Roles** (`/admin/roles`). Permission categories carried by an optional bundle (`timeoff`, `swaps`, `timeclock`, `open_shifts`, `feedbacks`) are hidden from that screen while their bundle is disabled; grants already saved are preserved and reappear when the bundle is re-enabled.
+Roles and their grants are managed by the Owner under **Settings › Roles** (see [Roles and Permissions](Roles-and-Permissions)). Permission categories carried by an optional bundle (`timeoff`, `swaps`, `timeclock`, `open_shifts`, `feedbacks`, `notebook`…) are hidden from that screen while their bundle is disabled; grants already saved are preserved and reappear when the bundle is re-enabled.
 
 ## Pagination
 
@@ -122,7 +122,7 @@ Full CRUD under `/stores/{store_id}/members` (`/members/{id}` for show/update/de
 Full CRUD at `/shift-types` (`?store_id=` filter), paginated. A shift type can be enabled on multiple stores: responses include a `store_ids` array; create/update accept either `store_ids` (array) or the legacy single `store_id` (kept for backward compatibility) — see [Shift Scheduling](Shift-Scheduling#shift-types).
 
 ### Shifts
-Full CRUD at `/shifts` (`?store_id=&user_id=&date=` filters), paginated. `hourly_rate_override`/`net_minutes_override` (both nullable) let a single shift override the automatic rate/net-minutes resolution — see [Shift Scheduling](Shift-Scheduling#manual-shift-adjustment).
+Full CRUD at `/shifts` (`?store_id=&user_id=&date=` filters), paginated. `hourly_rate_override`/`net_minutes_override` (both nullable) let a single shift override the automatic rate/net-minutes resolution — see [Shift Scheduling](Shift-Scheduling#manual-adjustment).
 
 ### Availabilities
 Full CRUD at `/availabilities` (`?store_id=&user_id=` filters), paginated.
@@ -156,6 +156,9 @@ Full CRUD at `/shift-claims` (`?store_id=&user_id=&shift_id=&status=` filters), 
 ### Feedbacks
 Full CRUD at `/feedbacks` (`?store_id=&shift_id=` filters), paginated.
 
+### Notebook entries
+Full CRUD at `/notebook-entries` (Notebook bundle), the team notes shown on the dashboards.
+
 ### Activity log
 `GET /activity` — filters: `level, channel, action, resource_type, user_id, store_id, from, to, query`. Own pagination shape, see [Pagination](#pagination) above.
 
@@ -186,11 +189,7 @@ Both bundle APIs above run inside the same Bearer-token-protected group as the c
 
 ## Cron endpoints
 
-Two mechanisms coexist, both outside `/api/v1`:
+Scheduled tasks are reachable outside `/api/v1`:
 
-- `GET /cron/auto-validate` — legacy single-job endpoint, authenticated by a plain `?token=SECRET` query string compared against the `CRON_SECRET` env var (not Bearer auth). Optional `?date=YYYY-MM-DD` and `?all=1`.
-- `GET /cron/run/{job}` — generic runner (`CronRunner` + `CronToken`), authenticated by a per-job, expiring token passed as `?token=` or `Authorization: Bearer <token>` (hashed at rest, generated with `php scripts/create-cron-token.php --user-id=1 --job=<name>`). Registered jobs: `auto-validate`, `backup`, `log-purge` (deletes activity log entries older than the configured retention — see Owner Settings; no-op when retention is set to 0/unlimited).
-
-## Not REST resources (miscellaneous)
-
-- `GET /api/v1/pdf/generate` — generates a wiki-style PDF; not a CRUD resource, not inside the Bearer-protected group.
+- `GET /cron/run/{job}` — the generic runner (`CronRunner`), authenticated by a **per-task, expiring token** (hashed at rest), preferably as `Authorization: Bearer <token>` (a `?token=` in the URL ends up in server access logs but is accepted for schedulers that can only call a URL). Create a token with `php scripts/create-cron-token.php --user-id=1 --job=<name>` or from the administration pages.
+- Registered Core tasks: `backup`, `calendar-sync`, `license-check`, `log-purge`, `notification-purge`, `system-notifications`; active bundles add theirs (`auto-validate`, `photo-retention`, `resignation-deactivate`, `planning-check-escalate`…). `php scripts/cron.php` lists them on your instance. See [Scheduled Tasks](Scheduled-Tasks).

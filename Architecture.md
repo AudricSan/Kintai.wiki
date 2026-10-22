@@ -1,54 +1,73 @@
 # Architecture
 
-🌐 **English** · [Français](fr/Architecture) · [日本語](ja/Architecture)
+🌐 **English** · [Français](fr/Architecture) · [日本語](ja/アーキテクチャ)
 
-> Source of truth: [`docs/architecture.md`](https://github.com/AudricSan/Kintai/blob/main/docs/architecture.md) in the repo (also translated to [FR](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/architecture.fr.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/architecture.ja.md)).
+**Who:** developers and curious hosts. This page explains how Kintai is put together. For the pieces in depth see [Database Strategy](Database-Strategy), [Security Overview](Security-Overview), [Bundle Contract](Bundle-Contract) and [Creating a Bundle](Creating-a-Bundle).
 
-## High-Level Design
-Kintai follows a modular MVC architecture, designed for extreme portability and isolation.
+## In one sentence
 
-### 1. The "Orchestrated Single-Tenant" Model
-Kintai is not a shared-infrastructure SaaS.
-- **Data Plane:** each Owner (tenant) has a dedicated instance of the application and a dedicated database.
-- **Control Plane:** a central orchestration layer (Kintai SaaS) manages the lifecycle of these instances (provisioning, updates, backups).
+Kintai is a **custom PHP 8.3 MVC framework** — no Laravel, no Symfony. The only framework package is `illuminate/database` (Eloquent), used purely as an ORM. Pages are server-rendered PHP views with modular vanilla CSS and JavaScript: **no bundler, no build step**.
 
-### 2. Core Components
-- **Core Application:** custom PHP 8.3 framework using PSR-12 and SOLID principles.
-- **Router:** custom regex-based router handling Web, API, and Cron routes (`src/Core/Router.php`).
-- **Container:** lightweight DI container for service management (`src/Core/Container.php`), auto-resolving constructor dependencies by type-hint.
-- **Middleware:** a pipeline for cross-cutting concerns (Auth, i18n, Security) — see `config/middleware.php`.
+## One instance, one customer
+
+Kintai is not a shared SaaS. Each Owner has **their own instance and their own database**; a central orchestrator provisions, updates and backs those instances up. Several stores of one Owner share the database, so cross-store reporting is native. See [Multi-Tenancy](Multi-Tenancy).
 
 ## Request lifecycle
+
 `public/index.php` is the single front controller. It builds `kintai\Core\Application`, which:
-1. Instantiates the `Container` and `Router`.
-2. Registers core service providers in order: `DatabaseServiceProvider`, `RepositoryServiceProvider`, `AuthServiceProvider`, `AppServiceProvider`, `LicenseServiceProvider`, `BundleServiceProvider`.
-3. Loads `config/app.php`, `config/middleware.php`, and `config/routes.php`.
-4. Boots providers, then boots the `BundleManager`.
-5. On each request: resolves the matched `Route`, runs `globalMiddleware + route-specific middleware` through `MiddlewarePipeline`, dispatches to `[ControllerClass, method]` resolved out of the container.
-6. Exceptions are centrally translated to responses in `Application::handleException()` — see [API Reference](API-Reference#error-format) for the exact JSON shapes.
 
-## Data Layer
-See [Database Strategy](Database-Strategy) for the full picture — Eloquent-only, repository pattern, SQLite/MySQL.
+1. creates the dependency-injection `Container` and the `Router`;
+2. registers the core service providers, in order: `DatabaseServiceProvider`, `RepositoryServiceProvider`, `AuthServiceProvider`, `AppServiceProvider`, `LicenseServiceProvider`, `BundleServiceProvider`;
+3. loads `config/app.php`, `config/middleware.php` and `config/routes.php` (the route table, built with the injected `$router` and `$container`);
+4. boots the providers, then the `BundleManager`;
+5. for each request, finds the matching route, runs the global middleware plus the route's own through the `MiddlewarePipeline`, then calls `[ControllerClass, method]`, resolved from the container with its constructor dependencies;
+6. translates exceptions into responses in `Application::handleException()`: validation → 422, method not allowed → 405 (with an `Allow` header), any `HttpException` → its own status, everything else → 500 and a line in `storage/logs/error.log` and the database log. JSON or HTML output depends on `Request::wantsJson()`.
 
-## Modular Bundles
-Features are split into **Core** (always on) and **Bundles** (`src/Bundles/*/`) — both are part of this AGPL-3.0 repository, nothing is gated behind a separate license. Any feature beyond the always-on core ships as a bundle: Messaging, Daily Reports, Store Photos, Time Off, Shift Swaps, Open Shifts (shift claims), Resignation Report, Salary Report, Hiring Report, Feedback, and Timeclock — Core is down to Shift, User, and Store plus cross-cutting infrastructure (auth, i18n, notifications, settings, cron, ...).
+The global middleware, in order: session, remember-me, security headers, API rate limit, language, CSRF, application settings, maintenance mode, password reminder, bundle view data, notifications.
 
-- **Discovery:** `BundleDiscoveryService` scans `src/Bundles/*/` at boot time and finds every `{Name}\{Name}Bundle` class that extends `Bundle` — nothing is hardcoded in a registry (`config/bundles.php` no longer exists), so a third-party bundle only needs to be dropped into `src/Bundles/` (same PSR-4 convention: `kintai\Bundles\{Name}\{Name}Bundle`) to be picked up.
-- **Feature Flags:** whether a discovered bundle actually loads is decided by `FeatureManager`, fed by `LicenseServiceProvider` — a deployment concern, not a licensing one. Owners toggle bundles per-instance from **`/admin/bundles`** (stored in `app_settings.enabled_bundles`), falling back to `config/license.php`'s `enabled_features` when unset. See [Feature Flags and Bundles](Activity-Log-and-Settings#feature-flags-and-bundles).
-- **Official vs. third-party:** `config/official-bundles.php` lists the slugs of bundles actually developed and maintained by the Kintai project — the only source of truth for that distinction. `/admin/bundles` flags anything discovered but absent from that list as third-party, with a warning that it isn't maintained by the main project.
-- **Hook System:** the Core provides extension points for bundles to inject UI elements, API routes, and logic (`Bundle::loadRoutesFrom()`, `loadViewsFrom()`).
+## Layers
 
-## Multi-Tenancy
-Achieved at the **deployment level**, not the code level — see [Multi-Tenancy](Multi-Tenancy).
+| Layer | Where | Rule |
+|---|---|---|
+| Controllers | `src/UI/Controller/Web/…` (HTML, by domain), `src/UI/Controller/Api/V1/` (JSON) | `final class`, constructor injection, `method(Request $request): Response`; route parameters read with `$request->param('name')` |
+| Views | `src/UI/View/` | PHP templates rendered by `kintai\UI\ViewRenderer`; no inline `style` or event handlers |
+| Services | `src/Core/Services/` | Cross-cutting business logic: mail, PDF, iCal, notifications, audit log, wages, Excel import, statistics, backups, updates |
+| Repositories | `src/Core/Repositories/*Interface.php` + `Database*Repository` | The **only** door to the database; bound in `RepositoryServiceProvider` |
+| Models | `src/Domain/Eloquent/` | `final`, `$guarded = []`, no timestamps, relationships and casts only |
 
-## Frontend Strategy
-- **Server-Side Rendering:** native PHP views (`src/UI/View/`), rendered via `kintai\UI\ViewRenderer`.
-- **Vanilla JS & CSS:** no build step, no frontend framework — `public/assets/css/src/{components,features}/` and `public/assets/js/modules/`.
-- **Mobile First:** responsive design for employees checking schedules on the go.
+Controllers and services depend on repository **interfaces**, never on concrete repositories or models.
 
-## API & Integrations
-- **API V1:** a RESTful API (`/api/v1/*`) allowing integration with third-party tools — see the full [API Reference](API-Reference).
-- **iCal:** personal calendars for employees, secured via per-store tokens — see [iCal Feed](iCal-and-Store-Photos#ical-feed).
+## Readable URLs
+
+Stores and employees are addressed by a readable segment, not an id: `/admin/stores/<name or slug>/edit`, `/admin/users/<employee number>/edit`. Routes declare typed parameters (`{id:store}`, `{uid:employee}`); the router converts the segment back to the id *before* route middleware, so controllers still read a numeric id. Old ids and previous slugs resolve and are redirected (301) to the canonical address; unknown segments are answered only after authorisation checks, so nothing leaks to visitors. The API, iCal URLs and query strings are unaffected.
+
+## Bundles
+
+The Core covers **shifts, users and stores** plus the shared infrastructure: authentication, languages, notifications, settings, scheduled tasks. Everything else is a [bundle](Bundles-Catalog), living in **its own Git repository** (`kintai-bundle-{slug}`), versioned on its own, and installed from the bundle catalog. The Core carries no code of any official bundle.
+
+- **Contract.** A bundle extends `kintai\Core\BundleContract\Bundle` and talks to the Core only through the versioned `kintai\Contract` namespace: it *declares* what it brings (menu entries, permission groups, per-store features, dashboard widgets, actions, shift-form sections, notification types, scheduled tasks, event listeners, page overlays) and *implements providers* the Core reads (pending requests, absences, clock-ins, sales, swaps). A breaking change of the contract is a documented event. See [Bundle Contract](Bundle-Contract).
+- **Discovery.** At boot, `BundleDiscoveryService` merges bundles installed under `storage/bundles/{slug}/{version}/` (from each `bundle.json`) with a legacy scan of `src/Bundles/` (empty here, kept for a third-party bundle dropped in by hand).
+- **Installing.** An Owner adds one or more **registries** (a URL to a static `registry.json`); `BundleInstallerService` downloads the tagged GitHub release of a bundle, checks its manifest and the pinned commit, then activates it. Kintai never runs `git` for this, so it works on shared hosting.
+- **Enabling.** `FeatureManager` decides whether a discovered bundle loads. Owners toggle bundles in **Settings › Bundles** (stored in `app_settings.enabled_bundles`), falling back to `config/license.php` when nothing is stored. Each store can then switch individual features off. Views check `BundleManager::isActive()`, never the stored flag alone, so a flag left behind for an uninstalled bundle cannot break pages.
+- **Official or not.** `config/official-bundles.php` is the only source for "maintained by the project"; anything else is flagged third-party.
+- **Isolation.** `ExtensionRegistry` collects the contributions of active bundles; a failing bundle only loses its own, and the error is logged.
+- **Consequence.** Disabling or uninstalling a bundle removes everything it brings, including the data the Core read through its providers: without Time Off, planning no longer warns about leave; without Time Clock, the Core sees no clock-in. Its tables and data stay in the database.
+
+## Plan limits
+
+The free plan is enforced locally, with no network call: **1 active store, 15 active employees, 4 active bundles** (`PlanLimitService`). Creating a store or an employee beyond the limit raises a 403; a bundle installed beyond it is installed but disabled. A paid license carries its own limits (per dimension; a missing value means unlimited) and is checked by `LicenseClientService`, which contacts the license server only once an Owner has entered a key. See [Bundles](Bundles#plan-and-license).
+
+## Front end
+
+Server-rendered PHP views; CSS in `public/assets/css/src/{components,features}` imported from `app.css`; JavaScript modules in `public/assets/js/modules/`. The cache-busting version of assets is computed automatically from file dates, and `no-cache` headers make browsers revalidate. Kintai is an installable **PWA** (offline page, service worker served by a route at `/sw.js`). Scripts need the per-request nonce: see [Security Overview](Security-Overview).
+
+## API and integrations
+
+`/api/v1/*` is a stateless, versioned REST API with Bearer tokens — see [API Reference](API-Reference). Employees get personal **iCal** feeds secured by tokens and can link Google Calendar ([Calendars](Calendars-and-iCal)). Scheduled work runs through `scripts/cron.php` or token-protected URLs ([Scheduled Tasks](Scheduled-Tasks)).
+
+## Command-line scripts
+
+All boot the full application and run headless: `db-migrate.php`, `cron.php`, `create-cron-token.php`, `provision.php`, `seed-demo-data.php`, `check-translations.php`, `check-wiki.php`, `new-bundle.php` (bundle generator), `export-contract.php`, `set-release-version.php`, and the smoke tests in `scripts/ci/`.
 
 ---
-See also: [Database Strategy](Database-Strategy), [Multi-Tenancy](Multi-Tenancy), [Security Overview](Security-Overview)
+See also: [Database Strategy](Database-Strategy), [Security Overview](Security-Overview), [Multi-Tenancy](Multi-Tenancy)

@@ -1,8 +1,8 @@
 # FAQ
 
-🌐 **English** · [Français](fr/FAQ) · [日本語](ja/FAQ)
+🌐 **English** · [Français](fr/Questions-frequentes) · [日本語](ja/よくある質問)
 
-**I cannot sign in with my employee code.** Sign in with your **e-mail address**. Forgot the password? Use "Forgot password" on the sign-in page; the link arrives by e-mail.
+**How do I sign in?** The sign-in page has two modes. **Email / Admin**: your e-mail address and password. **Employee Code**: your employee code **and your store's code**, plus your password. If the code mode fails, use your e-mail. Forgot the password? Use "Forgot password" on the sign-in page; the link arrives by e-mail.
 
 **A menu item or page is missing.** Either you lack the permission ([Roles and Permissions](Roles-and-Permissions)) or the bundle behind it is not installed or enabled ([Bundles](Bundles)).
 
@@ -14,11 +14,11 @@
 
 **I disabled a bundle, is data lost?** No. Its screens disappear, its tables and data stay; re-enabling brings everything back.
 
-**Why 4 bundles only?** That is the free plan; a license lifts the limit ([Bundles](Bundles)).
+**Why can I not add another store, employee or bundle?** The free plan allows 1 active store, 15 active employees and 4 active bundles; a license raises these limits ([Bundles](Bundles#plan-and-license)).
 
 **Can employees edit the schedule?** Only with the right permission; otherwise they propose swaps or applications that a manager approves.
 
-**Does Kintai work offline?** The installed app opens and shows an offline page; actions need the network.
+**Does Kintai work offline?** The installed app opens and shows an offline page; actions need the network, except clocking in and out with the Time Clock bundle, which is queued and sent when you are back online.
 
 **Where are my backups?** `storage/backups/`; see [Backups and Updates](Backups-and-Updates).
 

@@ -1,6 +1,6 @@
 # E-mail and Push Setup
 
-🌐 **English** · [Français](fr/Email-and-Push-Setup) · [日本語](ja/Email-and-Push-Setup)
+🌐 **English** · [Français](fr/E-mail-et-push) · [日本語](ja/メールとプッシュの設定)
 
 **Who:** whoever hosts Kintai. Check the result in **Settings › Notifications** (state of each channel + test notification).
 

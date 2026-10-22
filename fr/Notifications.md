@@ -1,8 +1,8 @@
 # Notifications
 
-🌐 [English](../Notifications) · **Français** · [日本語](../ja/Notifications)
+🌐 [English](../Notifications) · **Français** · [日本語](../ja/通知)
 
-Kintai vous prévient de ce qui vous concerne par jusqu'à quatre canaux : la **cloche** de la barre du haut, le **push navigateur** (aussi sur l'[application installée](Install-the-App)), le **push mobile** (pour la future application native) et l'**e-mail**.
+Kintai vous prévient de ce qui vous concerne par jusqu'à quatre canaux : la **cloche** de la barre du haut, le **push navigateur** (aussi sur l'[application installée](Installer-l-application)), le **push mobile** (pour la future application native) et l'**e-mail**.
 
 ## La cloche et la liste complète
 
@@ -26,11 +26,11 @@ L'**e-mail** contient un lien de désabonnement signé pour ce type, qui fonctio
 - **Régénérer les clés VAPID** (tous les abonnements navigateur deviennent invalides et se réabonnent au prochain chargement de page).
 - **Alertes système** (Owners seulement, une fois par changement, retirées d'elles-mêmes de la cloche quand la cause est réglée) : mise à jour de Kintai disponible, migrations en attente, mises à jour de bundles (groupées), sauvegarde automatique échouée ou trop ancienne, canal mal configuré, quota de licence atteint. Elles s'appuient sur la tâche planifiée `system-notifications` et, à défaut, sur la navigation d'un Owner (au plus une fois par heure, contrôles locaux seulement).
 
-Détails de mise en place : [E-mail et push](Email-and-Push-Setup) et [Tâches planifiées](Scheduled-Tasks).
+Détails de mise en place : [E-mail et push](E-mail-et-push) et [Tâches planifiées](Taches-planifiees).
 
 ## API
 
-Les préférences existent aussi via `GET|PUT /api/v1/users/{user_id}/notification-preferences` ([Référence API](API-Reference)). Les auteurs de bundles déclarent leurs types avec `Bundle::notificationTypes()` et les marquent lus depuis leurs pages de détail : voir [Créer un bundle](Creating-a-Bundle).
+Les préférences existent aussi via `GET|PUT /api/v1/users/{user_id}/notification-preferences` ([Référence API](Reference-API)). Les auteurs de bundles déclarent leurs types avec `Bundle::notificationTypes()` et les marquent lus depuis leurs pages de détail : voir [Créer un bundle](Creer-un-bundle).
 
 ---
-Voir aussi : [Feedback](Feedback), [Messagerie](Messaging), [Installer l'application](Install-the-App)
+Voir aussi : [Feedback](Feedback), [Messagerie](Messagerie), [Installer l'application](Installer-l-application)

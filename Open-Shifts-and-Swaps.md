@@ -1,23 +1,51 @@
 # Open Shifts and Shift Swaps
 
-🌐 **English** · [Français](fr/Open-Shifts-and-Swaps) · [日本語](ja/Open-Shifts-and-Swaps)
+🌐 **English** · [Français](fr/Shifts-ouverts-et-echanges) · [日本語](ja/オープンシフトとシフト交換)
 
-## Open shifts & claims
+Two ways for the schedule to adapt without a manager rebuilding it: **open shifts** (anybody can apply for a shift offered on a board) and **swaps** (two colleagues exchange shifts). Both need a manager's final decision.
 
-`ShiftClaim`: `shift_id`, `user_id`, `store_id`, `status` (default `pending`), `note`, `claimed_at`, `resolved_at`/`resolved_by`.
+## Open shifts
 
-A shift becomes "open" via `Shift.is_open = 1` — either set at creation (unassigned + open) or by "publishing" an already-assigned shift. Unpublishing a shift also auto-withdraws any pending claims.
+**Requires:** the `shift-claim` bundle. **Where:** menu **Requests › Shift Bidding**.
 
-- **Employees** browse `/employee/open-shifts` (scoped to their own stores) and claim one (guards: must be open and unassigned, employee must be a store member, no duplicate pending/approved claim) or withdraw a pending claim.
-- **Admins** see all open shifts with their claims at `/admin/open-shifts`. Approving a claim assigns the shift to that claimant, closes the marketplace (`is_open = 0`), and auto-rejects the other pending claims for that shift. Both approve/reject guard against double-resolving.
+### For employees
+
+1. Open **Shift Bidding**. The board lists the shifts on offer in your stores, with date, hours and the manager's note.
+2. Click **Apply** (you can add a note). You see your status: pending, approved, rejected or withdrawn.
+3. Change your mind? **Withdraw application** while it is still pending.
+4. You are notified of the answer. If you are approved, the shift is now in your schedule.
+
+You can apply once per shift, and only for shifts of a store you belong to.
+
+### For managers
+
+**Post to board** — in **Shift Bidding › Publish a shift**, choose an already scheduled shift to offer (for instance when someone cannot come), or **create a new shift** directly for the board. Add an optional **board note**. Employees of the store are notified ("Shift available"). **Remove from board** takes it back and withdraws pending applications.
+
+**Pending applications** — each application shows who applied and when. **Approve** gives the shift to that person; the shift leaves the board and the other applicants are told they were not selected. **Reject** refuses one. If the shift was handed over by someone, they are told it is no longer in their schedule.
+
+Permissions: *Open shifts › view / publish / approve*.
 
 ## Shift swaps
 
-`ShiftSwapRequest`: `store_id`, `requester_id`, `target_user_id`, `requester_shift_id`, `target_shift_id`, `status` (default `pending`), `reason`.
+**Requires:** the `shift-swap` bundle. **Where:** menu **Requests › Shift Swaps**.
 
-**Employee-initiated flow (peer-to-peer):** the requester picks one of their own future shifts and a colleague + one of the colleague's future shifts. The colleague sees it under "received swaps" and can accept or refuse; the requester can cancel while still pending. **Peer acceptance alone does not move the shifts** — an admin approval is still required.
+A swap is made in three steps — you pick a colleague, one of **your** future shifts, and one of **their** future shifts. Shifts that would give someone two shifts on the same day are not offered.
 
-**Admin flow:** admins see all swap requests at `/admin/swap-requests`. Approving actually swaps the `user_id` on both `Shift` rows. Deleting a request that had been accepted reverses the swap back to the original assignees. Admins can also directly force a swap between two employees with no acceptance workflow at all (created already `accepted`), guarded against same-day conflicts.
+### The flow
+
+1. **Request a swap** (employee). Choose the colleague, your shift, their shift, an optional reason. The colleague is notified.
+2. **The colleague** finds it under *Received requests* and **accepts** or **refuses**. You can **cancel** your request while it is pending. After acceptance the status reads "Swap accepted — waiting for manager validation".
+3. **A manager approves.** Only then are the two shifts actually exchanged and both people notified. Accepting between colleagues alone changes nothing in the schedule.
+
+Your own requests are under *Sent requests*; **History** keeps the past ones.
+
+### For managers
+
+**Pending swaps** lists requests waiting for approval; **Approve** or **Refuse**. You can also **create a swap directly** between two employees (choose the two people, then each shift), applied at once with no acceptance step, with the same same-day conflict check.
+
+**Delete** a swap that was applied: the shifts return to their original owners ("The shifts will be reverted to their original state").
+
+Permissions: *Shift swaps › view / create / update / approve / delete*.
 
 ---
-See also: [Shift Scheduling](Shift-Scheduling), [Availability and Time Off](Availability-and-Time-Off)
+See also: [Shift Scheduling](Shift-Scheduling), [Availability and Time Off](Availability-and-Time-Off), [Notifications](Notifications)

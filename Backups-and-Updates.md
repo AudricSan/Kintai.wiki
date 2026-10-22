@@ -1,28 +1,76 @@
 # Backups and Updates
 
-🌐 **English** · [Français](fr/Backups-and-Updates) · [日本語](ja/Backups-and-Updates)
+🌐 **English** · [Français](fr/Sauvegardes-et-mises-a-jour) · [日本語](ja/バックアップとアップデート)
 
-The Backups and Updates admin pages were split into two separate tabs: **Backups** (`/admin/backup`, create/restore/delete) and **Updates** (`/admin/update`, the self-update UI).
+**Who:** the Owner. **Where:** **System › Settings**, tabs **Backups** and **Updates**.
 
 ## Backups
 
-`BackupService`:
-- **Create** — zips either `storage/app/database.sqlite` (SQLite) or a hand-rolled MySQL dump (`SHOW TABLES`/`SHOW CREATE TABLE`/`INSERT INTO ... VALUES`, not `mysqldump`), plus `storage/uploads` and a metadata file, into `storage/backups/backup_<timestamp>.zip`.
-- **Retention** — `enforceRetention()` deletes the oldest backups beyond the configured `backup_max_keep` (see [App Settings](Activity-Log-and-Settings#app-settings)).
-- **Restore** — automatically creates a safety backup first, then extracts and replays the target zip (DB + uploads).
-- **Code snapshot** — separately, `createCodeSnapshot()` zips the whole app tree (excluding `storage/`, `vendor/`, `.git/`) as a pre-update safety net.
+### What a backup contains
 
-## Self-update
+A backup is one `.zip` file in `storage/backups/` with:
 
-`GithubUpdateService` orchestrates updates from GitHub Releases (see [Releasing a Version](Releasing-a-Version) for the publishing side):
+- the **database** (the SQLite file, or a SQL export for MySQL);
+- every **uploaded file** (`storage/uploads/`: photos, documents…);
+- a small note file with the date, your comment and the database type.
 
-1. `checkLatestRelease()` compares the latest GitHub Release tag against the installed version (`config/app.php`).
-2. `applyUpdate()`: create safety backup + code snapshot → download the release zipball → extract → sync files (copying new/changed files, deleting files removed from the release, while **never touching** `storage/`, `vendor/`, `.git/`, `config/database.local.php`, or `.env`) → run pending migrations → conditionally run `composer install` if `composer.lock` changed (best-effort; failure is treated as non-fatal, working around a documented Windows/Apache `proc_open` instability).
-3. Progress is streamed to the admin UI; a manifest file tracks what was installed so a future update knows what to clean up if a file disappears from the release.
+It does **not** contain the program files, your `.env`, `config/database.local.php`, or the bundles installed under `storage/bundles/`. Keep those separately (see [Deployment](Deployment)).
 
-## Scheduled jobs
+### Create, download, delete
 
-Automatic backups and the other recurring jobs run through the scheduled tasks (`backup`, `log-purge`, `license-check`, `notification-purge`, `system-notifications`, `calendar-sync`, plus those of bundles such as `auto-validate`). Called with `php scripts/cron.php <task>` or `/cron/run/<task>?token=…`: see [Scheduled Tasks](Scheduled-Tasks). A failed or stale automatic backup (more than 2 days) raises a system alert for the Owners ([Notifications](Notifications)).
+- **Create a backup** — optionally type a note first. The list shows file, date, size, note.
+- **Download** a file to keep a copy off the server. Do this regularly: a backup stored only on the same server does not protect you from losing the server.
+- **Delete** one file, or **delete all**.
+
+### Automatic backups
+
+Tick **Automatic backup (cron)** and choose **Max backups to keep** (`0` = unlimited; the oldest are removed automatically). Backups are made by the `backup` [scheduled task](Scheduled-Tasks), so that task must be scheduled. If the last automatic backup failed or is more than two days old, the Owners receive a system [notification](Notifications).
+
+The retention limit only concerns files named `backup_…`. The "code before update" archives created during updates (below) are never removed automatically — delete them from time to time, they can be large.
+
+### Restore
+
+Click **Restore** on a file and confirm. Restoring **overwrites the current database and uploads**; Kintai first makes a new backup marked `[auto]` so you can go back.
+
+### Reset the application
+
+At the bottom of the Backups tab, **Application reset** wipes data. A full backup is always created and offered for download first. Two levels:
+
+- **Reset data** — empties the business data. You choose what to keep: *Stores, teams and related settings*, *Shift types and hourly rates*, *Display preferences*.
+- **Full reset (factory)** — also deletes your account and the installation; you go through the [web installer](Installation) again.
+
+Use these on a test instance only.
+
+## Updates
+
+**Where:** tab **Updates**. Kintai updates itself from GitHub Releases; nothing to download by hand.
+
+### Update channel
+
+**Update channel** decides which versions are offered:
+
+| Channel | For |
+|---|---|
+| **Release** | Stable versions — use this in production |
+| **Beta** | Features being finalised |
+| **Alpha** | Newest changes, may break |
+
+Switching channel asks for confirmation. Details on how versions are numbered: [Releasing a Version](Releasing-a-Version).
+
+### Updating
+
+The tab shows your **current version**, the **latest available version** with its release notes ("View more" opens the full notes), and any **pending migrations**.
+
+1. Click **Update now** and confirm.
+2. Kintai turns **maintenance mode** on, makes a full backup (database, files, code), downloads the release archive and **verifies it** (SHA-256 checksum, and that it matches the tag and commit published on GitHub — a release that fails is refused), replaces the program files and the bundled libraries (`vendor/`; Kintai never runs Composer on your server), runs the database migrations and turns maintenance mode off again. A progress bar shows each step.
+3. Your `.env`, `config/database.local.php`, `storage/` (database, uploads, backups, bundles) and `vendor/` are **never touched**; files that disappeared from the release are removed. Language files in `lang/` come from the release, so re-apply custom translation edits afterwards.
+4. If **bundles are incompatible** with the new version, the tab lists them so you can update them from the [catalog](Bundles).
+
+If new migrations are pending after you copied files yourself, the tab offers **Run migrations**; the same is possible from the command line, see [Installation](Installation#applying-migrations-by-hand).
+
+### If an update fails
+
+Maintenance mode is released, the error is shown and written to the [activity log](Activity-Log-and-Settings). Restore the backup made just before (Backups tab) or the "code before update" archive if the program files are damaged, then retry. See [Troubleshooting](Troubleshooting).
 
 ---
-See also: [Releasing a Version](Releasing-a-Version), [Database Strategy](Database-Strategy)
+See also: [Scheduled Tasks](Scheduled-Tasks), [Releasing a Version](Releasing-a-Version), [Database Strategy](Database-Strategy)

@@ -1,6 +1,6 @@
 # Scheduled Tasks
 
-🌐 **English** · [Français](fr/Scheduled-Tasks) · [日本語](ja/Scheduled-Tasks)
+🌐 **English** · [Français](fr/Taches-planifiees) · [日本語](ja/定期タスク)
 
 **Who:** the person who hosts Kintai. Some features only work "on time" if a scheduler calls Kintai regularly; the others still work, just less promptly.
 
@@ -15,6 +15,8 @@
 | `system-notifications` | alerts Owners (update, migrations, backup, channels, quota) | every hour |
 | `calendar-sync` | pushes shift changes to linked Google calendars (queue + reconciliation, retries with back-off) | **every minute** |
 | `auto-validate` | *daily-report bundle*: automatic validation of daily reports | hourly |
+| `photo-retention` | *store-photos bundle*: archives then deletes old photo submissions | daily |
+| `resignation-deactivate` | *resignation-report bundle*: deactivates accounts on their resignation date | daily |
 | `planning-check-escalate` | *planning-check bundle*: warns approvers at the deadline | every 5 minutes |
 
 Bundles can add tasks; the list on your instance is what `php scripts/cron.php` prints. Names of Core tasks are reserved.

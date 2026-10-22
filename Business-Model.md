@@ -1,12 +1,12 @@
 # Business Model
 
-🌐 **English** · [Français](fr/Business-Model) · [日本語](ja/Business-Model)
+🌐 **English** · [Français](fr/Modele-economique) · [日本語](ja/ビジネスモデル)
 
 > Source of truth: [`docs/business-model.md`](https://github.com/AudricSan/Kintai/blob/main/docs/business-model.md) in the repo (also translated to [FR](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/business-model.fr.md)/[JA](https://github.com/AudricSan/Kintai/blob/main/docs/i18n/business-model.ja.md)).
 
 ## Monetization Strategy: Open Core, Paid Service
 
-Kintai's entire codebase — core and bundles (Messaging, Daily Reports, and anything added later) — is AGPL-3.0. Nothing in the repository is proprietary or gated behind a paid license: anyone can self-host the full feature set for free. Revenue comes from **operating** Kintai for customers who would rather not, not from withholding features.
+Kintai's entire codebase — core and bundles (Messaging, Daily Reports, and anything added later) — is AGPL-3.0, and nothing in the repository is proprietary. Self-hosting is free: without a license an instance runs on the **free plan** (1 active store, 15 active employees, 4 active bundles at a time), enforced locally with no network call. A **license** raises those limits; each license carries its own numbers ([Bundles](Bundles#plan-and-license)). Revenue comes from licenses and from **operating** Kintai for customers who would rather not.
 
 ### 1. Managed SaaS (main revenue stream)
 Same open-source code, run and maintained on the customer's behalf: automated deployment/provisioning (`scripts/provision.php`), managed backups and security updates, SSL/domain management, choice of update channel (Stable/Beta).
@@ -15,7 +15,7 @@ Same open-source code, run and maintained on the customer's behalf: automated de
 Onboarding and data migration from spreadsheets or legacy tools; custom configuration (store rules, payroll deduction settings, translations); priority support contracts for self-hosted Enterprise customers.
 
 ### 3. Tiered SaaS pricing
-Every tier runs the same open-source code — self-hosted customers can enable any bundle or feature for free from `/admin/bundles`. On the managed SaaS, the tier determines what's activated and supported by default for that tenant, not what exists in the codebase:
+Every tier runs the same open-source code; no feature is hidden from the codebase. What differs is the plan: the free plan's limits (see above), the numbers carried by a license, and on the managed SaaS what is activated and supported by default for the tenant. The table below is the intended positioning — prices are not final:
 
 | Tier | Price | Key limits |
 | --- | --- | --- |

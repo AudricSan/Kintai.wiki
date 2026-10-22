@@ -1,13 +1,13 @@
 # Profile and Preferences
 
-🌐 **English** · [Français](fr/Profile-and-Preferences) · [日本語](ja/Profile-and-Preferences)
+🌐 **English** · [Français](fr/Profil-et-preferences) · [日本語](ja/プロフィールと設定)
 
 **Who:** everyone · **Where:** your name in the top bar › Profile. Six tabs.
 
 | Tab | What you do there |
 |---|---|
 | **Info** | your details, **photo** (compressed automatically), **password**, **language** (or "Instance language", the default) |
-| **Availability** | per store, the days and hours you can work (managers see them when planning; see [Availability and Time Off](Availability-and-Time-Off)) |
+| **Availability** | per store, the days and hours you can work (see [Availability and Time Off](Availability-and-Time-Off)) |
 | **iCal** | your calendar feeds and the Google Calendar link ([Calendars](Calendars-and-iCal)) |
 | **Notifications** | what you receive by push and e-mail, and quiet hours ([Notifications](Notifications)) |
 | **Navigation** | which menu items you see, the order of the sections, and the items of the bottom bar on mobile; "Reset order" restores the default |

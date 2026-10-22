@@ -1,78 +1,86 @@
 # Installation
 
-🌐 **English** · [Français](fr/Installation) · [日本語](ja/Installation)
+🌐 **English** · [Français](fr/Installation) · [日本語](ja/インストール)
 
-Kintai can be installed two ways: the **web installer** (self-hosted, point-and-click) or the **CLI provisioner** (scriptable, e.g. for a new SaaS tenant). Both converge on the same steps: create/configure the database, run migrations, create the admin account, write a lock file.
+**Who:** whoever hosts Kintai. Two ways to install, with the same result: the **web installer** (point-and-click) or the **command-line provisioner** (scripted).
 
-## Prerequisites
+## Before you start
 
-The web installer **checks these requirements before it starts** and lists what is missing in plain words (PHP version, extensions, writable folders):
-- PHP 8.3+
-- Composer 2.x
-- PHP extensions: `pdo_sqlite` and/or `pdo_mysql`, `mbstring`, `gd`, `intl`
-- Either SQLite (zero-config) or MySQL/MariaDB
+You need a web server (Apache or Nginx, or XAMPP on a workstation) serving the `public/` folder, and:
 
-## Web installer (`public/install.php`)
+| Requirement | Detail |
+|---|---|
+| PHP | 8.3 or newer |
+| Required extensions | `pdo`, `mbstring`, and at least one database driver: `pdo_sqlite` or `pdo_mysql` |
+| Recommended extensions | `openssl`, `zip`, `curl`, `gd` — without them the installer still works, but some features degrade (bundle download, push, image upload) |
+| Writable folders | `config/`, `storage/`, and the `.env` file (or the project root so it can be created) |
+| Database | SQLite (nothing to set up) or MySQL / MariaDB |
 
-1. Visit the app URL — if `storage/installed.lock` already exists, you're redirected to `/` immediately (the installer refuses to run twice).
-2. Fill the form: admin first/last name, email, password (min. 8 characters), database driver (`sqlite` or `mysql`), and — for MySQL — host/port/database/user/password. A "run seed data" checkbox is also available.
-3. On submit:
-   - **MySQL only**: the installer connects without selecting a database and runs `CREATE DATABASE IF NOT EXISTS ... utf8mb4/utf8mb4_unicode_ci`.
-   - Writes `config/database.local.php` — a plain PHP array (via `var_export`) with the chosen driver and connection details. This file is **never committed** to the repo (see [Database Strategy](Database-Strategy)).
-   - **SQLite only**: creates `storage/app/` and an empty `database.sqlite` file if missing (Eloquent refuses to connect to a SQLite file that doesn't exist yet).
-   - Boots the framework and runs every pending migration (`MigrationRunner::run()`).
-   - If seeding was requested, executes every `*.sql` file under `database/seeds/{driver}/` in sorted order.
-   - Creates the admin user (bcrypt, cost 12), `is_admin = 1`.
-   - Writes `storage/installed.lock` (a random 64-char hex token) — this is what future requests check to refuse re-running the installer.
-4. On success you're redirected to `/` after 2 seconds.
-5. On any exception, the installer rolls back by deleting `config/database.local.php` and `storage/installed.lock`, so you can safely retry.
+The release archive already contains the `vendor/` folder. Composer is only needed when you install from the Git repository: run `composer install` first.
 
-## CLI provisioner (`scripts/provision.php`)
+The installer checks all of this when it opens. It lists each point with a tick or a cross; a blocking cross ("Missing requirements: installation is not possible") disables the install button until you fix it.
 
-Scriptable equivalent of the web installer — used for automated tenant provisioning (SaaS orchestration) or headless self-hosted setups.
+## Web installer
+
+1. Open `https://your-site.example/install.php`. If Kintai is already installed you are sent to the home page instead — the installer never runs twice.
+2. Choose the **language** of the instance. It becomes the default language for everybody until they pick their own. Changing it only redisplays the page.
+3. Fill in the **Owner account**: first name, last name, e-mail, password (8 characters minimum) and its confirmation. The Owner has every permission.
+4. Choose the **database**:
+   - **SQLite** — nothing else to fill in; the file is created in `storage/app/`.
+   - **MySQL / MariaDB** — host, port, database name (letters, digits, `_` and `$`, 64 characters max), user and password. The database is created if it does not exist.
+5. Optionally tick **Add demo data** (2 stores, 6 accounts, 2 weeks of schedule). The accounts are listed at the end of the installation, all with the same publicly known password shown on the page. For trying Kintai only — never on a real instance.
+6. Click **Install Kintai**.
+
+What happens next, in this order: the language is saved in `.env`; the database is prepared; `config/database.local.php` is written; every migration runs; demo data is added if requested; the Owner is created; the public address of the site is recorded (it is used in e-mail links); the installation marker `storage/installed.lock` is written.
+
+If anything fails, the installer **undoes everything it wrote** and shows an explained error; the technical detail goes to `storage/logs/error.log`. You can fix the cause and retry. A SQLite file that already contains tables is refused rather than overwritten.
+
+On success you are signed in as the Owner and redirected to the [Setup Wizard](Setup-Wizard) after a few seconds (immediately available through the link when demo accounts are shown).
+
+## Command-line provisioner
+
+For scripted or headless installs (and for provisioning a tenant, see [Multi-Tenancy](Multi-Tenancy)):
 
 ```bash
 php scripts/provision.php \
     --admin-email=admin@example.com \
-    --admin-password=secret \
-    [--admin-first-name=Admin] \
-    [--admin-last-name=Demo] \
+    --admin-password='a-long-password' \
+    [--admin-first-name=Admin] [--admin-last-name=Owner] \
+    [--app-url=https://kintai.example.com] \
+    [--locale=en|fr|ja] \
     [--db-driver=sqlite|mysql] \
-    [--db-host=127.0.0.1] \
-    [--db-port=3306] \
-    [--db-name=kintai] \
-    [--db-user=root] \
-    [--db-pass=] \
-    [--db-prefix=kt_] \
-    [--seed] \
-    [--force]
+    [--db-host=127.0.0.1] [--db-port=3306] [--db-name=kintai] \
+    [--db-user=root] [--db-pass=] [--db-prefix=kt_] \
+    [--seed] [--force]
 ```
 
-Every option also has an environment-variable fallback (same name, uppercase, e.g. `ADMIN_EMAIL`, `DB_DRIVER`). `--admin-email`/`--admin-password` are required (script exits 1 if missing); `--force` allows re-provisioning over an existing `installed.lock`.
+- `--admin-email` and `--admin-password` are required; the password follows the same 8-character rule.
+- Every option can also come from an environment variable (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, `APP_URL`, `APP_LOCALE`, `DB_DRIVER`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_PREFIX`…).
+- `--seed` adds the demo data; `--force` allows running over an existing installation marker.
 
-Steps: create `storage/{app,logs,backups}` → (MySQL) create the database → write `config/database.local.php` → boot + migrate → optional seed → create admin (bcrypt cost 12) → write `storage/app/version.json` (`version`, `installed_at`, `updated_at`) → write `storage/installed.lock`.
+## After installing
 
-## After the installer
+1. Complete the [Setup Wizard](Setup-Wizard) (organisation, first store, e-mail, notifications, backups, license, bundles).
+2. Put the [scheduled tasks](Scheduled-Tasks) in place.
+3. Configure [e-mail and push](Email-and-Push-Setup).
+4. Change the default `0000` password of any account you create from the staff list — Kintai reminds people until they do.
 
-You are signed in as the Owner and taken to the [Setup Wizard](Setup-Wizard) (organisation, first store, e-mail, notifications, backups, bundles, license). Then schedule the [tasks](Scheduled-Tasks).
+## Applying migrations by hand
 
-## Running migrations manually
+After copying new files yourself (the in-app [update](Backups-and-Updates) does it for you):
 
 ```bash
-php scripts/db-migrate.php
+php scripts/db-migrate.php --dry-run   # lists pending Core and bundle migrations, changes nothing
+php scripts/db-migrate.php             # applies them
 ```
 
-Boots the framework and calls `MigrationRunner::run()`. It scans `database/migrations/php/*.php` alphabetically, skips migrations already recorded in the `migrations` table, and runs the rest. Each migration file `return`s an anonymous class extending `kintai\Core\Database\Migration` with `up()`/`down()` methods, guarded with `hasTable()` checks so re-running is safe.
+## What the installation leaves on disk
 
-> **Note:** older docs (and this script's own historical usage examples) mention a `--dry-run` flag. As of the current codebase, `scripts/db-migrate.php` takes **no CLI arguments at all** — the flag is not implemented. Preview pending migrations by reading `database/migrations/php/` and comparing against the `migrations` table instead.
+| Path | Content | In Git? |
+|---|---|---|
+| `config/database.local.php` | database driver and credentials | no |
+| `.env` | at least the instance language (`APP_LOCALE`) | no |
+| `storage/app/database.sqlite` | the database (SQLite only) | no |
+| `storage/installed.lock` | installation marker | no |
 
-## What gets written to disk
-
-| Path | Written by | Committed to git? |
-| --- | --- | --- |
-| `config/database.local.php` | Installer / provisioner | No — generated at install time |
-| `storage/app/database.sqlite` | Installer (SQLite driver only) | No |
-| `storage/installed.lock` | Installer / provisioner | No |
-| `storage/app/version.json` | Provisioner / self-update process | No |
-
-See [Configuration Reference](Deployment#configuration-files) for the full list of `config/*.php` files and what each controls.
+See [Deployment](Deployment) for configuration files and environment variables, and [Troubleshooting](Troubleshooting) if something fails.

@@ -13,6 +13,7 @@ Les filtres s'appliquent instantanément, sans bouton : **niveau**, **canal**, *
 - **Export CSV** télécharge les lignes filtrées.
 - Une seconde vue affiche la fin du fichier d'erreurs du serveur (`storage/logs/error.log`), utile quand quelque chose échoue. Il est distinct du journal d'activité.
 - Les anciennes lignes sont purgées automatiquement (voir *Rétention du journal* plus bas ; la [tâche planifiée](Taches-planifiees) `log-purge` doit tourner).
+- **Purger le journal** (Owner uniquement) : un encadré au-dessus des filtres supprime les lignes de plus de 7, 30, 90, 180 ou 365 jours, ou tout, après confirmation. L'espace disque est rendu tout de suite : cela en libère et accélère la page. Exportez d'abord le CSV si vous voulez en garder une copie ; la purge est elle-même enregistrée dans le journal.
 
 ## Paramètres
 
@@ -36,6 +37,7 @@ Les filtres s'appliquent instantanément, sans bouton : **niveau**, **canal**, *
 |---|---|
 | **Nom de l'entreprise** | Affiché sous « Kintai » dans la barre latérale et sur la page de connexion |
 | **E-mail de support** | Adresse de contact affichée aux utilisateurs |
+| **Adresse et nom d'expéditeur des e-mails** | Expéditeur de tous les e-mails envoyés par Kintai (rapports, notifications, réinitialisation de mot de passe). Vide = l'adresse de `config/mail.php`. En SMTP, le serveur doit accepter cette adresse |
 | **Langue de l'instance** | Langue par défaut de tous ceux qui n'ont pas choisi la leur |
 | **URL publique de l'instance** | Utilisée dans les liens des e-mails et pour Google Agenda. Si `APP_URL` est défini dans `.env`, il prime et le champ est verrouillé |
 | **Apparence** | Mascotte (mélange, Kitsune ou Tanuki), couleur du thème, mode sombre (automatique ou manuel) |

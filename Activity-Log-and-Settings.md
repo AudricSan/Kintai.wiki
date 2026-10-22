@@ -13,6 +13,7 @@ Filters apply instantly, with no button: **level**, **channel**, **action**, **u
 - **Export CSV** downloads the filtered lines.
 - A second view shows the end of the server error file (`storage/logs/error.log`), handy when something fails. It is separate from the activity log.
 - Old lines are purged automatically (see *Log retention* below; the `log-purge` [scheduled task](Scheduled-Tasks) must run).
+- **Purge the log** (Owner only): a box above the filters deletes the lines older than 7, 30, 90, 180 or 365 days, or everything, after a confirmation. Disk space is given back right away, which frees space and speeds the page up. Export the CSV first if you want a copy; the purge itself is recorded in the log.
 
 ## Settings
 
@@ -36,6 +37,7 @@ Filters apply instantly, with no button: **level**, **channel**, **action**, **u
 |---|---|
 | **Company name** | Shown under "Kintai" in the sidebar and on the sign-in page |
 | **Support e-mail** | Contact address shown to users |
+| **Sender address and name of e-mails** | Sender of every e-mail Kintai sends (reports, notifications, password reset). Empty = the address of `config/mail.php`. With SMTP, the server must accept this address |
 | **Instance language** | Default language for everyone who has not chosen their own |
 | **Public URL of this instance** | Used in e-mail links and for Google Calendar. If `APP_URL` is set in `.env` it wins and the field is locked |
 | **Appearance** | Mascot (mix, Kitsune or Tanuki), theme colour, dark mode (automatic or manual) |

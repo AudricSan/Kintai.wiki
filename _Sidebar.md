@@ -1,6 +1,6 @@
 **[Home](/AudricSan/Kintai/wiki/Home)**
 
-🌐 [English](/AudricSan/Kintai/wiki/Home) · [Français](/AudricSan/Kintai/wiki/fr/Accueil) · [日本語](/AudricSan/Kintai/wiki/ja/%E3%83%9B%E3%83%BC%E3%83%A0)
+🌐 [English](/AudricSan/Kintai/wiki/Home) · [Français](/AudricSan/Kintai/wiki/Accueil) · [日本語](/AudricSan/Kintai/wiki/%E3%83%9B%E3%83%BC%E3%83%A0)
 
 **Getting Started**
 - [Quick Tour](/AudricSan/Kintai/wiki/Quick-Tour)

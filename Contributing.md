@@ -1,6 +1,6 @@
 # Contributing
 
-🌐 **English** · [Français](fr/Contribuer) · [日本語](ja/コントリビュート)
+🌐 **English** · [Français](Contribuer) · [日本語](コントリビュート)
 
 Thank you for helping. Kintai is licensed **AGPL-3.0**; by contributing you agree that your contribution is released under the same terms. The short version lives in [`CONTRIBUTING.md`](https://github.com/AudricSan/Kintai/blob/main/CONTRIBUTING.md); this page is the complete guide.
 

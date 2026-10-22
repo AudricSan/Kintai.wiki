@@ -1,6 +1,6 @@
 # Shift Scheduling
 
-🌐 **English** · [Français](fr/Planning-des-shifts) · [日本語](ja/シフト計画)
+🌐 **English** · [Français](Planning-des-shifts) · [日本語](シフト計画)
 
 **Who:** managers and Owners with the *Shifts* permissions (view / create / update / delete / import — see [Roles and Permissions](Roles-and-Permissions)). **Where:** menu **Schedule**. Employees see the same data as **My planning**, read-only ([Dashboard](Dashboard)).
 

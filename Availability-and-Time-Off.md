@@ -1,6 +1,6 @@
 # Availability and Time Off
 
-🌐 **English** · [Français](fr/Disponibilites-et-conges) · [日本語](ja/勤務可能時間と休暇)
+🌐 **English** · [Français](Disponibilites-et-conges) · [日本語](勤務可能時間と休暇)
 
 ## Weekly availability
 

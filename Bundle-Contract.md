@@ -1,6 +1,6 @@
 # Bundle Contract
 
-🌐 **English** · [Français](fr/Contrat-de-bundle) · [日本語](ja/バンドルコントラクト)
+🌐 **English** · [Français](Contrat-de-bundle) · [日本語](バンドルコントラクト)
 
 The **contract** (`kintai\Contract`, current version **1.28.0**) is the only door between the Core and a bundle. It has its own semver version, independent of the Core's:
 

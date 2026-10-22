@@ -1,6 +1,6 @@
 # Daily Reports and HR Documents
 
-🌐 **English** · [Français](fr/Rapports-journaliers-et-documents-RH) · [日本語](ja/日報と人事書類)
+🌐 **English** · [Français](Rapports-journaliers-et-documents-RH) · [日本語](日報と人事書類)
 
 Four [bundles](Bundles-Catalog) cover the paperwork of a store: **Daily Reports**, **Hiring Reports**, **Resignation Reports** and **Salary Reports**. Each is optional and has its own permissions ([Roles and Permissions](Roles-and-Permissions)).
 

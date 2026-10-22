@@ -1,6 +1,6 @@
 # Open Shifts and Shift Swaps
 
-🌐 **English** · [Français](fr/Shifts-ouverts-et-echanges) · [日本語](ja/オープンシフトとシフト交換)
+🌐 **English** · [Français](Shifts-ouverts-et-echanges) · [日本語](オープンシフトとシフト交換)
 
 Two ways for the schedule to adapt without a manager rebuilding it: **open shifts** (anybody can apply for a shift offered on a board) and **swaps** (two colleagues exchange shifts). Both need a manager's final decision.
 

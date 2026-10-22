@@ -1,6 +1,6 @@
 # Managing Employees
 
-🌐 **English** · [Français](fr/Gerer-les-employes) · [日本語](ja/従業員の管理)
+🌐 **English** · [Français](Gerer-les-employes) · [日本語](従業員の管理)
 
 **Who:** managers and Owners with the *Employees* permissions (view / create / update / delete — see [Roles and Permissions](Roles-and-Permissions)). **Where:** menu **HR › Staff**.
 

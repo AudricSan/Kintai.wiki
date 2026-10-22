@@ -1,6 +1,6 @@
 # Quick Tour
 
-🌐 **English** · [Français](fr/Visite-guidee) · [日本語](ja/クイックツアー)
+🌐 **English** · [Français](Visite-guidee) · [日本語](クイックツアー)
 
 Kintai plans shifts for businesses with one or more stores. Pick the path that matches your role.
 

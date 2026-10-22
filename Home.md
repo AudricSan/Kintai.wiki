@@ -1,6 +1,6 @@
 # Kintai Wiki
 
-🌐 **English** · [Français](fr/Accueil) · [日本語](ja/ホーム)
+🌐 **English** · [Français](Accueil) · [日本語](ホーム)
 
 Kintai is a shift-management application (planning, clock-in/out, leave, shift swaps, daily reports, payroll estimates) for multi-store businesses. It runs on a custom PHP 8.3 MVC framework — no Laravel, no Symfony — with `illuminate/database` (Eloquent) as its only ORM, a server-rendered PHP frontend with modular vanilla CSS/JS, an installable web app (PWA) and a feature catalogue of optional **bundles**.
 

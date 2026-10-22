@@ -1,6 +1,6 @@
 # API Reference
 
-🌐 **English** · [Français](fr/Reference-API) · [日本語](ja/APIリファレンス)
+🌐 **English** · [Français](Reference-API) · [日本語](APIリファレンス)
 
 `/api/v1/*` is a versioned, stateless REST API. Almost every endpoint requires a Bearer token; a few are public (see below).
 

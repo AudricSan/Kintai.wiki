@@ -1,6 +1,6 @@
 # Multi-Tenancy
 
-🌐 **English** · [Français](fr/Multi-Tenancy) · [日本語](ja/マルチテナンシー)
+🌐 **English** · [Français](Multi-locataire) · [日本語](マルチテナンシー)
 
 
 ## Principles

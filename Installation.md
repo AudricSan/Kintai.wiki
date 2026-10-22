@@ -1,6 +1,6 @@
 # Installation
 
-🌐 **English** · [Français](fr/Installation) · [日本語](ja/インストール)
+🌐 **English** · [Français](Installer-Kintai) · [日本語](インストール)
 
 **Who:** whoever hosts Kintai. Two ways to install, with the same result: the **web installer** (point-and-click) or the **command-line provisioner** (scripted).
 

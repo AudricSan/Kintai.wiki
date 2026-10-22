@@ -1,6 +1,6 @@
 # Store Photos
 
-🌐 **English** · [Français](fr/Photos-de-magasin) · [日本語](ja/店舗写真)
+🌐 **English** · [Français](Photos-de-magasin) · [日本語](店舗写真)
 
 **Requires:** the `store-photos` bundle · **Who:** people whose role has the *Store photos* permissions (view / create / update / delete — [Roles and Permissions](Roles-and-Permissions)). **Where:** menu **Reports › Photos**.
 

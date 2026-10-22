@@ -1,6 +1,6 @@
 # Managing Stores
 
-🌐 **English** · [Français](fr/Gerer-les-magasins) · [日本語](ja/店舗の管理)
+🌐 **English** · [Français](Gerer-les-magasins) · [日本語](店舗の管理)
 
 **Who:** people whose role has the *Stores* permissions (view / create / update / delete — see [Roles and Permissions](Roles-and-Permissions)). **Where:** menu **HR › Stores**.
 

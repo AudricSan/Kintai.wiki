@@ -1,6 +1,6 @@
 # Backups and Updates
 
-🌐 **English** · [Français](fr/Sauvegardes-et-mises-a-jour) · [日本語](ja/バックアップとアップデート)
+🌐 **English** · [Français](Sauvegardes-et-mises-a-jour) · [日本語](バックアップとアップデート)
 
 **Who:** the Owner. **Where:** **System › Settings**, tabs **Backups** and **Updates**.
 

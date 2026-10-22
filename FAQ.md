@@ -1,6 +1,6 @@
 # FAQ
 
-🌐 **English** · [Français](fr/Questions-frequentes) · [日本語](ja/よくある質問)
+🌐 **English** · [Français](Questions-frequentes) · [日本語](よくある質問)
 
 **How do I sign in?** The sign-in page has two modes. **Email / Admin**: your e-mail address and password. **Employee Code**: your employee code **and your store's code**, plus your password. If the code mode fails, use your e-mail. Forgot the password? Use "Forgot password" on the sign-in page; the link arrives by e-mail.
 

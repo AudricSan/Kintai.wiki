@@ -1,6 +1,6 @@
 # Troubleshooting
 
-🌐 **English** · [Français](fr/Depannage) · [日本語](ja/トラブルシューティング)
+🌐 **English** · [Français](Depannage) · [日本語](トラブルシューティング)
 
 **Who:** whoever hosts Kintai. Always start with the logs: `storage/logs/error.log` and the activity log page.
 

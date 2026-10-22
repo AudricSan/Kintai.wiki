@@ -1,6 +1,6 @@
 # Architecture
 
-🌐 **English** · [Français](fr/Architecture) · [日本語](ja/アーキテクチャ)
+🌐 **English** · [Français](Architecture-technique) · [日本語](アーキテクチャ)
 
 **Who:** developers and curious hosts. This page explains how Kintai is put together. For the pieces in depth see [Database Strategy](Database-Strategy), [Security Overview](Security-Overview), [Bundle Contract](Bundle-Contract) and [Creating a Bundle](Creating-a-Bundle).
 

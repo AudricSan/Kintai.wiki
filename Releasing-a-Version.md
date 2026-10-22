@@ -1,6 +1,6 @@
 # Releasing a Version
 
-🌐 **English** · [Français](fr/Publier-une-version) · [日本語](ja/リリースの作成手順)
+🌐 **English** · [Français](Publier-une-version) · [日本語](リリースの作成手順)
 
 **Who:** maintainers. A release is published on GitHub so that every instance can detect and apply it from **Settings › Updates** ([Backups and Updates](Backups-and-Updates#updates)).
 

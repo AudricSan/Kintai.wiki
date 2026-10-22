@@ -1,6 +1,6 @@
 # Messaging
 
-🌐 **English** · [Français](fr/Messagerie) · [日本語](ja/メッセージング)
+🌐 **English** · [Français](Messagerie) · [日本語](メッセージング)
 
 **Requires:** the `messaging` bundle. **Where:** menu **Requests › Messages**. Everyone can use it; managers see the stores they manage.
 

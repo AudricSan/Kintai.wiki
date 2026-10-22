@@ -1,6 +1,6 @@
 # Glossary
 
-🌐 **English** · [Français](fr/Glossaire) · [日本語](ja/用語集)
+🌐 **English** · [Français](Glossaire) · [日本語](用語集)
 
 | Term | Meaning |
 |---|---|

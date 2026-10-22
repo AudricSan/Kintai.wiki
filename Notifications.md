@@ -1,6 +1,6 @@
 # Notifications
 
-🌐 **English** · [Français](fr/Notifications) · [日本語](ja/通知)
+🌐 **English** · [Français](Centre-de-notifications) · [日本語](通知)
 
 Kintai tells you about what concerns you through up to four channels: the **bell** in the top bar, **browser push** (also on the installed [app](Install-the-App)), **mobile push** (for the future native app) and **e-mail**.
 

@@ -1,6 +1,6 @@
 # Roles and Permissions
 
-🌐 **English** · [Français](fr/Roles-et-permissions) · [日本語](ja/役割と権限)
+🌐 **English** · [Français](Roles-et-permissions) · [日本語](役割と権限)
 
 **Who:** the Owner creates and edits roles. Managers with the right permission can give an existing role to people in their own stores.
 

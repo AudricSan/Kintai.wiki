@@ -1,6 +1,6 @@
 # Roadmap
 
-🌐 **English** · [Français](fr/Feuille-de-route) · [日本語](ja/ロードマップ)
+🌐 **English** · [Français](Feuille-de-route) · [日本語](ロードマップ)
 
 **Next**
 - Native mobile app for employees and managers — the push API (device tokens, Firebase Cloud Messaging relay) is already in place.

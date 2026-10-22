@@ -1,6 +1,6 @@
 # Calendars: iCal and Google Calendar
 
-🌐 **English** · [Français](fr/Agendas-iCal-et-Google-Agenda) · [日本語](ja/カレンダー連携iCalとGoogle)
+🌐 **English** · [Français](Agendas-iCal-et-Google-Agenda) · [日本語](カレンダー連携iCalとGoogle)
 
 Two ways to see your shifts in your own calendar app. Both live in **Profile › iCal**.
 

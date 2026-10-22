@@ -1,6 +1,6 @@
 # Scheduled Tasks
 
-🌐 **English** · [Français](fr/Taches-planifiees) · [日本語](ja/定期タスク)
+🌐 **English** · [Français](Taches-planifiees) · [日本語](定期タスク)
 
 **Who:** the person who hosts Kintai. Some features only work "on time" if a scheduler calls Kintai regularly; the others still work, just less promptly.
 

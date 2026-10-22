@@ -1,6 +1,6 @@
 # Dashboard
 
-🌐 **English** · [Français](fr/Tableau-de-bord) · [日本語](ja/ダッシュボード)
+🌐 **English** · [Français](Tableau-de-bord) · [日本語](ダッシュボード)
 
 **Who:** everyone (managers and employees have different dashboards) · **Where:** the home page after sign-in.
 

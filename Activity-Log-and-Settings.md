@@ -1,6 +1,6 @@
 # Activity Log and Settings
 
-🌐 **English** · [Français](fr/Journal-d-activite-et-parametres) · [日本語](ja/活動ログと設定)
+🌐 **English** · [Français](Journal-d-activite-et-parametres) · [日本語](活動ログと設定)
 
 ## Activity Log
 

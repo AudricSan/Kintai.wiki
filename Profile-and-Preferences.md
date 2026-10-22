@@ -1,6 +1,6 @@
 # Profile and Preferences
 
-🌐 **English** · [Français](fr/Profil-et-preferences) · [日本語](ja/プロフィールと設定)
+🌐 **English** · [Français](Profil-et-preferences) · [日本語](プロフィールと設定)
 
 **Who:** everyone · **Where:** your name in the top bar › Profile. Six tabs.
 

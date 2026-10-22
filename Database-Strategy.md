@@ -1,6 +1,6 @@
 # Database Strategy
 
-🌐 **English** · [Français](fr/Strategie-base-de-donnees) · [日本語](ja/データベース戦略)
+🌐 **English** · [Français](Strategie-base-de-donnees) · [日本語](データベース戦略)
 
 **Who:** developers.
 

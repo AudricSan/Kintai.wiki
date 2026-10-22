@@ -1,6 +1,6 @@
 # Setup Wizard
 
-🌐 **English** · [Français](fr/Assistant-d-installation) · [日本語](ja/セットアップアシスタント)
+🌐 **English** · [Français](Assistant-d-installation) · [日本語](セットアップアシスタント)
 
 **Who:** the Owner, right after the [web installer](Installation). **Where:** `/admin/setup`. Until it is finished or skipped, a **"Finish setup"** banner stays visible.
 

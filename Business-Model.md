@@ -1,6 +1,6 @@
 # Business Model
 
-🌐 **English** · [Français](fr/Modele-economique) · [日本語](ja/ビジネスモデル)
+🌐 **English** · [Français](Modele-economique) · [日本語](ビジネスモデル)
 
 ## Open core, paid service
 

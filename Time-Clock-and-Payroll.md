@@ -1,6 +1,6 @@
 # Time Clock and Payroll
 
-🌐 **English** · [Français](fr/Pointage-et-paie) · [日本語](ja/打刻と給与)
+🌐 **English** · [Français](Pointage-et-paie) · [日本語](打刻と給与)
 
 ## Clocking in and out
 

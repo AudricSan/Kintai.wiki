@@ -1,6 +1,6 @@
 # Security Overview
 
-🌐 **English** · [Français](fr/Vue-d-ensemble-securite) · [日本語](ja/セキュリティ概要)
+🌐 **English** · [Français](Vue-d-ensemble-securite) · [日本語](セキュリティ概要)
 
 **Who:** developers and hosts. To report a vulnerability, follow [SECURITY.md](https://github.com/AudricSan/Kintai/blob/main/SECURITY.md).
 

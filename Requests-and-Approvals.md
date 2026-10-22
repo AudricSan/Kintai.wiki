@@ -1,6 +1,6 @@
 # Requests and Approvals
 
-🌐 **English** · [Français](fr/Demandes-et-approbations) · [日本語](ja/申請と承認)
+🌐 **English** · [Français](Demandes-et-approbations) · [日本語](申請と承認)
 
 **Who:** managers and Owners. **Where:** menu **Requests**.
 

@@ -1,6 +1,6 @@
 # Product Vision
 
-🌐 **English** · [Français](fr/Vision-produit) · [日本語](ja/プロダクトビジョン)
+🌐 **English** · [Français](Vision-produit) · [日本語](プロダクトビジョン)
 
 
 ## The Mission

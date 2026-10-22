@@ -1,6 +1,6 @@
 # Bundles
 
-🌐 **English** · [Français](fr/Bundles) · [日本語](ja/バンドル)
+🌐 **English** · [Français](Modules-bundles) · [日本語](バンドル)
 
 **Who:** the Owner. Kintai's Core covers shifts, users and stores plus the infrastructure (sign-in, languages, notifications, settings, scheduled tasks). Everything else — time clock, leave, swaps, reports, messaging… — is a **bundle**: an optional module with its own code, tables and screens, installed and enabled per instance. See the [catalogue](Bundles-Catalog).
 

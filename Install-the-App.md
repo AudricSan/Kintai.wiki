@@ -1,6 +1,6 @@
 # Install the App (PWA)
 
-🌐 **English** · [Français](fr/Installer-l-application) · [日本語](ja/アプリのインストール)
+🌐 **English** · [Français](Installer-l-application) · [日本語](アプリのインストール)
 
 Kintai can be installed on a phone, tablet or computer as an **app** — no store needed (a native mobile app is on the [roadmap](Roadmap)).
 

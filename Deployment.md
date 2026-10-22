@@ -1,6 +1,6 @@
 # Deployment
 
-🌐 **English** · [Français](fr/Deploiement) · [日本語](ja/デプロイ)
+🌐 **English** · [Français](Deploiement) · [日本語](デプロイ)
 
 **Who:** whoever hosts Kintai. This page lists what you can configure and where. Most people only touch `.env`.
 

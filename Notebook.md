@@ -1,6 +1,6 @@
 # Notebook
 
-🌐 **English** · [Français](fr/Carnet-de-notes) · [日本語](ja/ノート)
+🌐 **English** · [Français](Carnet-de-notes) · [日本語](ノート)
 
 **Requires:** the `notebook` bundle. **Where:** the **Team notes** tile on the [Dashboard](Dashboard) (for employees it is called **Notes from my stores**), and the notebook page opened from it.
 

@@ -124,6 +124,16 @@ Full CRUD at `/shift-types` (`?store_id=` filter), paginated. A shift type can b
 ### Shifts
 Full CRUD at `/shifts` (`?store_id=&user_id=&date=` filters), paginated. `hourly_rate_override`/`net_minutes_override` (both nullable) let a single shift override the automatic rate/net-minutes resolution — see [Shift Scheduling](Shift-Scheduling#manual-adjustment).
 
+Creating or updating a shift follows the same rules as the planning (versions after 0.3.16). When something stands in the way, nothing is saved and the answer is `409`:
+
+| Case | `code` | Can be confirmed |
+|---|---|---|
+| Approved leave on that day | none | no |
+| The employee is not a member of the store | `not_store_member` | yes |
+| The employee is not available that day | `availability_conflict` | yes |
+
+To confirm, send the same request again with `"force_availability": true` in the body. On an update, membership is only checked when the employee or the store changes, and availability when the employee or the date changes. The employee is notified when a shift is assigned to them, moved or deleted.
+
 ### Availabilities
 Full CRUD at `/availabilities` (`?store_id=&user_id=` filters), paginated.
 

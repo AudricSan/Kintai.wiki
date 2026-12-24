@@ -16,7 +16,7 @@ $router->group('/coffee-fund', function ($r) {
 
 For `/api/…` routes, use `ApiAuthMiddleware` and `ApiPermissionMiddleware`.
 
-Without `AuthMiddleware`, anyone can open the page without signing in. Without `PermissionMiddleware`, `managed_store_ids` is never set, and your controller reads that as "every store". The generated `ContractTest` reports both mistakes.
+After version 0.3.16, a route that declares a permission without both middlewares, in this order, answers 403 to everyone, Owner included. Up to 0.3.16 it was open to anyone. A route with no `permission:`, or with `'public'`, is still served as is: without `AuthMiddleware`, anyone can open it, and without `PermissionMiddleware`, `managed_store_ids` is never set and your controller reads that as "every store". The generated `ContractTest` reports both mistakes.
 
 ## The RBAC scope contract: `managed_store_ids`
 

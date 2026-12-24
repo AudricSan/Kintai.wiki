@@ -234,7 +234,7 @@ use kintai\Contract\Http\Middleware\PermissionMiddleware;
 /** @var kintai\Contract\Http\Router $router */
 /** @var kintai\Contract\Container $container */
 
-// Both middlewares are required: without them `permission:` does nothing and the page is open to everyone.
+// Both middlewares are required: without them the page answers 403 to everyone (up to 0.3.16, it was open to everyone).
 // tests/ContractTest.php checks every route of this file.
 $router->group('/coffee-fund', function ($r) {
     $r->get('', [CoffeeFundController::class, 'index'], name: 'coffee_fund.index', permission: 'coffee_fund.view');

@@ -47,7 +47,7 @@ Le [bundle d’exemple](https://github.com/AudricSan/Kintai/tree/develop/example
 ## Les quatre règles
 
 1. **N’utilisez que les classes `kintai\Contract\…` et les vôtres.** Tout le reste de Kintai peut changer sans prévenir.
-2. **Protégez chaque route** avec les deux middlewares et une permission. Sans eux, la page est ouverte à tout le monde.
+2. **Protégez chaque route** avec les deux middlewares et une permission. Sans eux, la page est refusée à tout le monde, ou ouverte à tous si elle ne déclare aucune permission.
 3. **Aucun script ni style en ligne dans les vues.** Le navigateur les bloque sans aucun message.
 4. **Préfixez vos clés de traduction et vos tables** avec le nom de votre bundle, et traduisez en anglais, français et japonais.
 

@@ -110,6 +110,16 @@ CRUD complet sur `/shift-types` (filtre `?store_id=`), paginé. Un type de shift
 ### Shifts
 CRUD complet sur `/shifts` (filtres `?store_id=&user_id=&date=`), paginé. `hourly_rate_override`/`net_minutes_override` (tous deux nullable) permettent à un shift précis de surcharger la résolution automatique du taux/des minutes nettes — voir [Planning des shifts](Planning-des-shifts#ajustement-manuel).
 
+Créer ou modifier un shift suit les mêmes règles que le planning (versions après la 0.3.16). Si quelque chose s'y oppose, rien n'est enregistré et la réponse est `409` :
+
+| Cas | `code` | Peut être confirmé |
+|---|---|---|
+| Congé approuvé ce jour-là | aucun | non |
+| L'employé n'est pas membre du magasin | `not_store_member` | oui |
+| L'employé n'est pas disponible ce jour-là | `availability_conflict` | oui |
+
+Pour confirmer, renvoyez la même requête avec `"force_availability": true` dans le corps. À la modification, l'appartenance n'est contrôlée que si l'employé ou le magasin change, et la disponibilité que si l'employé ou la date change. L'employé est prévenu quand un shift lui est attribué, est déplacé ou est supprimé.
+
 ### Disponibilités
 CRUD complet sur `/availabilities` (filtres `?store_id=&user_id=`), paginé.
 

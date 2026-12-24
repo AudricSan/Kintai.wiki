@@ -16,7 +16,7 @@ $router->group('/coffee-fund', function ($r) {
 
 Pour les routes `/api/…`, utilisez `ApiAuthMiddleware` et `ApiPermissionMiddleware`.
 
-Sans `AuthMiddleware`, n’importe qui ouvre la page sans se connecter. Sans `PermissionMiddleware`, `managed_store_ids` n’est jamais défini, et votre contrôleur le lit comme « tous les magasins ». Le `ContractTest` généré signale les deux erreurs.
+Après la version 0.3.16, une route qui déclare une permission sans les deux middlewares, dans cet ordre, répond 403 à tout le monde, Owner compris. Jusqu’à la 0.3.16, elle était ouverte à tous. Une route sans `permission:`, ou avec `'public'`, reste servie telle quelle : sans `AuthMiddleware`, n’importe qui l’ouvre, et sans `PermissionMiddleware`, `managed_store_ids` n’est jamais défini et votre contrôleur le lit comme « tous les magasins ». Le `ContractTest` généré signale les deux erreurs.
 
 ## Le contrat de périmètre RBAC : `managed_store_ids`
 

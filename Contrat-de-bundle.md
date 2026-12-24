@@ -2,7 +2,7 @@
 
 🌐 [English](Bundle-Contract) · **Français** · [日本語](バンドルコントラクト)
 
-Le **contrat** (`kintai\Contract`, version actuelle **1.28.0**) est la seule porte entre le Core et un bundle. Il a sa propre version semver, indépendante de celle du Core :
+Le **contrat** (`kintai\Contract`, version actuelle **1.30.0**) est la seule porte entre le Core et un bundle. Il a sa propre version semver, indépendante de celle du Core :
 
 - **mineure** = on ajoute quelque chose (une classe, une méthode facultative, un point d'extension, un champ avec valeur par défaut) ;
 - **majeure** = une entrée stable est retirée ou modifiée — annoncé dans le CHANGELOG (« Bundle contract »).
@@ -29,6 +29,8 @@ Détails et exemples complets : [Créer un bundle](Creer-un-bundle).
 
 | Version | Ajout |
 |---|---|
+| 1.30 | jeux de données exportables (`exportDatasets()`) |
+| 1.29 | sélecteur d’employés (`UserPicker`, `UserSelection`) |
 | 1.28 | événements `ShiftSaved`, `ShiftDeleted` |
 | 1.27 | fenêtres de page (`pageOverlays()`) |
 | 1.26 | tailles des widgets (grille de 12 colonnes) et intervalle d'actualisation |

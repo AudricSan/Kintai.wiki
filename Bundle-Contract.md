@@ -2,7 +2,7 @@
 
 🌐 **English** · [Français](Contrat-de-bundle) · [日本語](バンドルコントラクト)
 
-The **contract** (`kintai\Contract`, current version **1.28.0**) is the only door between the Core and a bundle. It has its own semver version, independent of the Core's:
+The **contract** (`kintai\Contract`, current version **1.30.0**) is the only door between the Core and a bundle. It has its own semver version, independent of the Core's:
 
 - **minor** = something is added (a class, an optional method, an extension point, a field with a default);
 - **major** = a stable entry is removed or changed — announced in the CHANGELOG ("Bundle contract").
@@ -29,6 +29,8 @@ Full detail and examples: [Creating a Bundle](Creating-a-Bundle).
 
 | Version | Added |
 |---|---|
+| 1.30 | exportable datasets (`exportDatasets()`) |
+| 1.29 | employee picker (`UserPicker`, `UserSelection`) |
 | 1.28 | `ShiftSaved`, `ShiftDeleted` events |
 | 1.27 | page overlays (`pageOverlays()`) |
 | 1.26 | dashboard widget sizes (12-column grid) and refresh interval |

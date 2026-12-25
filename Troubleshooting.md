@@ -16,6 +16,7 @@
 | "Invalid client" when testing Google | wrong client ID/secret | copy them again from the Google Cloud console |
 | Scheduled task does nothing | wrong path/PHP binary, missing token | run `php scripts/cron.php <task>` by hand and read the output ([Scheduled Tasks](Scheduled-Tasks)) |
 | Bundle will not install | no Internet from the server, incompatible contract, plan limit | the market shows the sentence explaining it; update the Core or get a license |
+| Bundle listed as "quarantined" in Admin › Bundles | the bundle caused a PHP fatal error while loading (for instance a missing abstract method), so Kintai set it aside instead of failing on every request | install a fixed version of the bundle: the quarantine only applies to the version that failed. Last resort: remove the bundle from `storage/bundles/installed.json` |
 | 403 on a page you should see | role not assigned | see [Roles and Permissions](Roles-and-Permissions) (an Owner needs a role assignment, not only the admin flag) |
 | Cannot upload images | `upload_max_filesize`, `gd` missing | raise PHP limits; enable `gd` |
 

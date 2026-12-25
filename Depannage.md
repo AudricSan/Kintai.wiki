@@ -16,6 +16,7 @@
 | « Invalid client » au test Google | ID client / secret erronés | recopiez-les depuis la console Google Cloud |
 | Une tâche planifiée ne fait rien | mauvais chemin/binaire PHP, jeton manquant | lancez `php scripts/cron.php <tâche>` à la main et lisez la sortie ([Tâches planifiées](Taches-planifiees)) |
 | Un bundle ne s'installe pas | pas d'Internet depuis le serveur, contrat incompatible, limite du plan | le marché affiche la phrase qui l'explique ; mettez le Core à jour ou obtenez une licence |
+| Un bundle est « mis en quarantaine » dans Admin › Bundles | le bundle a provoqué une erreur fatale PHP au chargement (par exemple une méthode abstraite manquante) : Kintai l'a mis de côté plutôt que de tomber à chaque requête | installez une version corrigée du bundle : la quarantaine ne vaut que pour la version fautive. En dernier recours, retirez le bundle de `storage/bundles/installed.json` |
 | 403 sur une page que vous devriez voir | rôle non attribué | voir [Rôles et permissions](Roles-et-permissions) (un Owner a besoin d'une attribution de rôle, pas seulement du drapeau admin) |
 | Impossible d'envoyer des images | `upload_max_filesize`, `gd` absent | relevez les limites PHP ; activez `gd` |
 

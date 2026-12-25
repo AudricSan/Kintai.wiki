@@ -9,6 +9,7 @@
 | Task | What it does | Suggested schedule |
 |---|---|---|
 | `backup` | automatic backup (also retention) | daily, e.g. `0 3 * * *` |
+| `backup-download` | serves the latest backup to your PC's `fetch-backup.ps1` script (off-server copy); **HTTP only, with a token created for this task** (`--job=backup-download`), never a "all tasks" token | called by the PC script, daily |
 | `log-purge` | removes old activity-log entries | daily |
 | `license-check` | revalidates the license | daily |
 | `notification-purge` | deletes read notifications past the retention delay and dead push subscriptions | daily |

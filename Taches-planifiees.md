@@ -9,6 +9,7 @@
 | Tâche | Rôle | Fréquence conseillée |
 |---|---|---|
 | `backup` | sauvegarde automatique (et rétention) | quotidienne, ex. `0 3 * * *` |
+| `backup-download` | fournit la dernière sauvegarde au script `fetch-backup.ps1` de votre PC (copie hors serveur) ; **HTTP seulement, avec un jeton créé pour cette tâche** (`--job=backup-download`), jamais un jeton « toutes tâches » | appelée par le script du PC, quotidienne |
 | `log-purge` | supprime les anciennes entrées du journal d'activité | quotidienne |
 | `license-check` | revalide la licence | quotidienne |
 | `notification-purge` | supprime les notifications lues au-delà du délai de conservation et les abonnements push morts | quotidienne |

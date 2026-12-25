@@ -30,6 +30,18 @@ The retention limit only concerns files named `backup_…`. The "code before upd
 
 **Low storage banner.** When the server's free disk space falls under 1 GB or under 10 % of the disk, a banner at the top of every page tells the **Owner only** that storage is running low: free space, total, the space taken by backups, and a **Manage backups** link. It disappears by itself once space is freed, and only informs — nothing is deleted. Download the backups you want to keep, then delete the old ones, in particular the "code before update" archives.
 
+### Off-server copy
+
+Backups stay on the same server as Kintai: if the server is lost, so are they. To keep a copy elsewhere without storing any third-party storage secret on the server, a script on **your Windows PC** downloads the latest backup every day.
+
+1. On the server, create a token reserved for this task: `php scripts/create-cron-token.php --user-id=1 --job=backup-download`. A token made for "all tasks" (such as one kept at an external scheduler) is **refused** by this task.
+2. On your PC, store the token in a user environment variable (never in a script or a file): `[Environment]::SetEnvironmentVariable('KINTAI_BACKUP_TOKEN', '<token>', 'User')`.
+3. Schedule `scripts/fetch-backup.ps1 -Url https://your-site -Destination D:\KintaiBackups [-Keep 14]` once a day (the script header gives a `Register-ScheduledTask` example). It works with Windows PowerShell 5.1 and PowerShell 7.
+
+The script sends the token in an `Authorization: Bearer` header, downloads only when there is something new, checks that the file is a readable archive, then keeps the `-Keep` newest copies. The **Backups** page shows the date of the last off-server copy; once a first copy has been made, the Owners receive a system [notification](Notifications) if none has been fetched for more than two days.
+
+The ZIP contains personal data (database and uploads): keep the destination folder private. To **restore** a copy from your PC, put it back in `storage/backups/` (FTP on shared hosting), then use **Restore** on the page.
+
 ### Restore
 
 Click **Restore** on a file and confirm. Restoring **overwrites the current database and uploads**; Kintai first makes a new backup marked `[auto]` so you can go back.

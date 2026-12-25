@@ -30,6 +30,18 @@ La limite de rétention ne concerne que les fichiers nommés `backup_…`. Les a
 
 **Bandeau « stockage limité ».** Quand l'espace libre du serveur passe sous 1 Go ou sous 10 % du disque, un bandeau en haut de chaque page prévient **l'Owner uniquement** que le stockage commence à être limité : espace libre, total, espace occupé par les sauvegardes, et un lien **Gérer les sauvegardes**. Il disparaît tout seul dès que de l'espace est libéré et ne fait qu'informer — rien n'est supprimé. Téléchargez les sauvegardes à garder, puis supprimez les anciennes, en particulier les archives « code avant mise à jour ».
 
+### Copie hors serveur
+
+Les sauvegardes restent sur le même serveur que Kintai : si le serveur est perdu, elles le sont aussi. Pour en garder une copie ailleurs sans confier de secret de stockage tiers au serveur, un script sur **votre PC Windows** télécharge chaque jour la dernière sauvegarde.
+
+1. Sur le serveur, créez un jeton réservé à cette tâche : `php scripts/create-cron-token.php --user-id=1 --job=backup-download`. Un jeton « toutes tâches » (par exemple celui d'un planificateur externe) est **refusé** par cette tâche.
+2. Sur votre PC, enregistrez le jeton dans une variable d'environnement utilisateur (jamais dans un script ou un fichier) : `[Environment]::SetEnvironmentVariable('KINTAI_BACKUP_TOKEN', '<jeton>', 'User')`.
+3. Planifiez une fois par jour `scripts/fetch-backup.ps1 -Url https://votre-site -Destination D:\KintaiBackups [-Keep 14]` (l'en-tête du script donne un exemple `Register-ScheduledTask`). Il fonctionne avec Windows PowerShell 5.1 et PowerShell 7.
+
+Le script envoie le jeton dans un en-tête `Authorization: Bearer`, ne télécharge que s'il y a du nouveau, vérifie que le fichier est une archive lisible, puis garde les `-Keep` copies les plus récentes. La page **Sauvegardes** affiche la date de la dernière copie hors serveur ; dès qu'une première copie a été faite, les Owners reçoivent une [notification](Centre-de-notifications) système si aucune n'a été récupérée depuis plus de deux jours.
+
+Le ZIP contient des données personnelles (base et fichiers envoyés) : gardez le dossier de destination privé. Pour **restaurer** une copie de votre PC, redéposez-la dans `storage/backups/` (FTP sur un mutualisé), puis utilisez **Restaurer** sur la page.
+
 ### Restaurer
 
 Cliquez sur **Restaurer** sur un fichier et confirmez. La restauration **écrase la base et les fichiers envoyés actuels** ; Kintai fait d'abord une nouvelle sauvegarde marquée `[auto]` pour que vous puissiez revenir en arrière.
